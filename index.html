@@ -7,44 +7,88 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--gece:#14213d;--cini:#0b6e79;--cini-acik:#e3f1f2;--pirinc:#d9a441;--zemin:#eef2f6;--kart:#fff;--yazi:#1b2638;--soluk:#5d6b80;--cizgi:#dbe2ea;--gok1:#14213d;--gok2:#2c4270}
+  :root{--pirinc:#f2c265;--cizgi:rgba(255,255,255,.22);--cam:rgba(255,255,255,.10);--cam2:rgba(255,255,255,.16);--yazi:#f4f7fb;--soluk:rgba(244,247,251,.68);--gok1:#14213d;--gok2:#2c4270;--vurgu:#5eead4}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Manrope,system-ui,"Segoe UI",sans-serif;background:var(--zemin);color:var(--yazi);line-height:1.5;font-variant-numeric:tabular-nums}
-  .sayfa{max-width:1080px;margin:0 auto;padding:0 20px 28px}
+  html{min-height:100%}
+  body{font-family:Manrope,system-ui,"Segoe UI","Noto Sans",sans-serif;color:var(--yazi);line-height:1.5;font-variant-numeric:tabular-nums;min-height:100vh;
+    background:radial-gradient(1200px 700px at 12% -10%,#2b4a8a 0%,transparent 60%),radial-gradient(900px 600px at 95% 10%,#0e6f7c 0%,transparent 55%),radial-gradient(900px 700px at 50% 110%,#5b2a6e 0%,transparent 60%),#0a1022;background-attachment:fixed}
+  .blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;z-index:0;animation:float 22s ease-in-out infinite alternate}
+  .b1{width:380px;height:380px;background:#f2c265;top:-120px;right:8%}
+  .b2{width:340px;height:340px;background:#34d399;bottom:-100px;left:-60px;animation-delay:-8s}
+  @keyframes float{to{transform:translate(40px,30px) scale(1.15)}}
+  @media (prefers-reduced-motion:reduce){.blob{animation:none}}
+  .sayfa{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px 28px}
   .ust{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;padding:22px 0}
-  h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:var(--gece)}
+  h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
   .secim{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
-  .secim label{display:grid;gap:2px;font-size:.8rem;font-weight:600;color:var(--soluk)}
-  select,input[type=date],textarea{font:inherit;font-size:.95rem;color:var(--yazi);background:#fff;border:1px solid var(--cizgi);border-radius:8px;padding:9px 12px}
-  .secim select{min-width:170px}
-  button{font:inherit;font-size:.9rem;font-weight:700;border:1px solid transparent;border-radius:8px;padding:9px 16px;cursor:pointer;background:var(--cini);color:#fff}
-  button:hover{filter:brightness(1.08)}
+  .secim label,.alan{display:grid;gap:2px;font-size:.78rem;font-weight:600;color:var(--soluk)}
+  select,input,textarea{font:inherit;font-size:.92rem;color:var(--yazi);background:rgba(255,255,255,.12);border:1px solid var(--cizgi);border-radius:10px;padding:9px 12px;backdrop-filter:blur(8px)}
+  select option{color:#111;background:#fff}
+  input[type=date]{color-scheme:dark}
+  ::placeholder{color:var(--soluk)}
+  .secim select{min-width:140px}
+  button{font:inherit;font-size:.88rem;font-weight:700;border:1px solid transparent;border-radius:10px;padding:9px 16px;cursor:pointer;background:linear-gradient(135deg,#14b8a6,#0b6e79);color:#fff}
+  button:hover{filter:brightness(1.12)}
   :focus-visible{outline:3px solid var(--pirinc);outline-offset:2px}
-  button.ikincil{background:#fff;color:var(--cini);border-color:var(--cizgi)}
+  button.ikincil{background:rgba(255,255,255,.12);color:var(--yazi);border-color:var(--cizgi)}
   #konumMesaj{width:100%;font-size:.85rem;color:var(--soluk)}
   #konumMesaj:empty{display:none}
+  .cam{background:var(--cam);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border:1px solid var(--cizgi);border-radius:22px;box-shadow:0 10px 40px rgba(0,0,0,.28);overflow:hidden}
 
-  /* Gökyüzü paneli: rengi içinde bulunulan vakte göre değişir */
-  .gok{color:#fff;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,var(--gok1),var(--gok2))}
+  /* Saat paneli */
+  .gok{background:linear-gradient(160deg,color-mix(in srgb,var(--gok1) 70%,transparent),color-mix(in srgb,var(--gok2) 55%,transparent));transition:background .8s}
   .gok-ust{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding:30px 32px 18px}
+  #selam{font-weight:700;font-size:1.05rem;color:#ffe3a6}
+  #kimlik{font-size:.85rem;opacity:.8}
   #saat{font-size:clamp(3rem,10vw,5.5rem);font-weight:800;line-height:1;letter-spacing:-.035em}
   #tarih{font-size:1.15rem;font-weight:600;margin-top:8px}
   #hicri,#yer{opacity:.82}
-  #geriSayim{text-align:right;align-self:center;font-weight:600}
+  #geriSayim{text-align:end;align-self:center;font-weight:600}
   #geriSayim strong{display:block;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.15;color:#ffd98a}
   .cizelge{position:relative;height:6px;margin:6px 32px 20px;background:rgba(255,255,255,.22);border-radius:3px}
   .cizelge i{position:absolute;top:-4px;width:2px;height:14px;background:rgba(255,255,255,.7)}
-  .cizelge b{position:absolute;top:-6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--pirinc);box-shadow:0 0 0 5px rgba(217,164,65,.3)}
-  .vakitler{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(8,14,30,.28)}
-  .vakitler li{display:grid;justify-items:center;padding:14px 4px;border-bottom:4px solid transparent}
+  .cizelge b{position:absolute;top:-6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--pirinc);box-shadow:0 0 0 5px rgba(242,194,101,.3)}
+  .vakitler{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(8,14,30,.3)}
+  .vakitler li{display:grid;justify-items:center;padding:14px 4px;border-bottom:4px solid transparent;text-align:center;font-size:.85rem}
   .vakitler strong{font-size:1.45rem;font-weight:800}
   .vakitler li.aktif{background:rgba(255,255,255,.14);border-bottom-color:var(--pirinc)}
   .ezan{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 32px;background:rgba(8,14,30,.4);font-size:.85rem}
-  .ezan button.ikincil{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+  .ezan[hidden]{display:none}
+
+  /* Takvim paneli */
+  .takvim{margin-top:20px;padding:26px 28px}
+  .tk-ust{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .tk-ust h2{font-size:1.25rem;font-weight:800;margin:0}
+  .tk-ay{display:flex;gap:8px;align-items:center}
+  .tk-ay button{padding:7px 13px}
+  #ayAdi{min-width:11ch;text-align:center;font-weight:800;font-size:1.1rem;text-transform:capitalize}
+  .tk-arac{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .cip{font-size:.78rem;padding:5px 11px;border-radius:99px;border:1px solid var(--cizgi);background:rgba(255,255,255,.08);color:var(--yazi);display:inline-flex;gap:6px;align-items:center}
+  .cip i{width:9px;height:9px;border-radius:50%;background:var(--r,#fff);display:inline-block}
+  .cip.on{background:rgba(255,255,255,.24);border-color:var(--r,#fff)}
+  .tk-govde{display:grid;grid-template-columns:7fr 5fr;gap:22px;align-items:start}
+  .izgara{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .hg{font-size:.72rem;font-weight:700;text-align:center;color:var(--soluk);padding:4px 0;text-transform:uppercase}
+  .gunk{position:relative;min-height:62px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid transparent;padding:5px 6px;cursor:pointer;color:var(--yazi);font-weight:600;font-size:.9rem;text-align:start;display:flex;flex-direction:column;justify-content:space-between}
+  .gunk:hover{background:rgba(255,255,255,.16)}
+  .gunk.diger{opacity:.38}
+  .gunk.bugun{border-color:var(--pirinc);box-shadow:inset 0 0 0 1px var(--pirinc)}
+  .gunk.secili{background:rgba(255,255,255,.26)}
+  .noktalar{display:flex;flex-wrap:wrap;gap:3px}
+  .noktalar i{width:8px;height:8px;border-radius:50%;background:var(--r)}
+  .noktalar i.benim{outline:2px solid #fff;outline-offset:1px}
+  .liste{display:grid;gap:8px;max-height:430px;overflow:auto;padding-inline-end:4px}
+  .liste h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--soluk);margin-top:6px}
+  .olay{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;text-align:start;width:100%;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.09);border:1px solid var(--cizgi);color:var(--yazi);font-weight:600;font-size:.88rem}
+  .olay:hover{background:rgba(255,255,255,.18)}
+  .olay .nk{width:10px;height:10px;border-radius:50%;background:var(--r);margin-top:6px}
+  .olay small{display:block;font-weight:500;color:var(--soluk);font-size:.76rem}
+  .bos{color:var(--soluk);font-size:.88rem}
+  .yaklasik{margin-top:14px;font-size:.76rem;color:var(--soluk)}
 
   .alt{display:grid;grid-template-columns:5fr 7fr;gap:20px;margin-top:20px;align-items:start}
-  .kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:22px;min-width:0}
-  h2{font-size:1.1rem;font-weight:800;margin-bottom:14px;color:var(--gece)}
+  .kart{padding:22px;min-width:0}
+  h2{font-size:1.1rem;font-weight:800;margin-bottom:14px}
   .simdi{display:flex;align-items:center;gap:14px}
   .simdi .ikon{font-size:3.2rem}
   .simdi .derece{font-size:2.8rem;font-weight:800;line-height:1.1}
@@ -53,107 +97,600 @@
   .gunler div{display:grid;grid-template-columns:1fr 40px 90px;align-items:center;padding:8px 0;border-top:1px solid var(--cizgi)}
   .gunler div:first-child{margin-top:14px}
   .gunler span{font-size:1.3rem}
-  .gunler strong{text-align:right}
+  .gunler strong{text-align:end}
   textarea{width:100%;min-height:200px;margin-top:10px;resize:vertical;line-height:1.6}
   .butonlar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-  .sil{background:#fff;color:#b02a37;border-color:#e6b8bd}
+  .sil{background:rgba(176,42,55,.35);color:#fff;border-color:rgba(255,160,170,.5)}
   #mesaj{min-height:1.5em;margin-top:8px;font-weight:700;font-size:.9rem}
   #notListesi{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   #notListesi button{padding:5px 10px;font-size:.8rem}
   footer{margin-top:20px;text-align:center;color:var(--soluk);font-size:.78rem}
-  footer a{color:var(--cini)}
-  @media(max-width:800px){.alt{grid-template-columns:1fr}.vakitler{grid-template-columns:repeat(3,1fr)}#geriSayim{text-align:left}.gok-ust,.ezan{padding-left:20px;padding-right:20px}.cizelge{margin-left:20px;margin-right:20px}.secim,.secim label,.secim select{width:100%}}
+  footer a{color:#9be7df}
+
+  /* Diyaloglar */
+  dialog{margin:auto;border:1px solid var(--cizgi);border-radius:22px;color:var(--yazi);width:min(560px,92vw);padding:0;background:rgba(18,26,52,.72);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  dialog::backdrop{background:rgba(5,9,22,.55);backdrop-filter:blur(3px)}
+  .dg{padding:26px;display:grid;gap:14px}
+  .dg h2{margin:0;font-size:1.3rem}
+  .iki-sutun{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .dg .butonlar{margin-top:4px;justify-content:flex-end}
+  .rozet{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.14);margin-inline-end:6px}
+  .rozet.ozel{background:var(--pirinc);color:#2a1c00}
+  .bar{height:5px;border-radius:3px;background:var(--r)}
+  #olayAciklama{font-size:.98rem;line-height:1.65}
+  @media(max-width:800px){.alt,.tk-govde{grid-template-columns:1fr}.vakitler{grid-template-columns:repeat(3,1fr)}#geriSayim{text-align:start}.gok-ust,.ezan{padding-inline:20px}.cizelge{margin-inline:20px}.secim,.secim label,.secim select{width:100%}.takvim{padding:18px 14px}.gunk{min-height:52px;padding:3px 4px}.iki-sutun{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<div class="blob b1"></div><div class="blob b2"></div>
 <div class="sayfa">
   <header class="ust">
     <h1>Vakit Matik</h1>
     <div class="secim">
-      <label>İl<select id="il"></select></label>
-      <label>İlçe<select id="ilce"></select></label>
-      <button id="konum" class="ikincil">Konumumu kullan</button>
+      <label><span data-t="dil"></span><select id="dilSec"></select></label>
+      <label><span data-t="il"></span><select id="il"></select></label>
+      <label><span data-t="ilce"></span><select id="ilce"></select></label>
+      <button id="konum" class="ikincil" data-t="konum"></button>
+      <button id="profilAc" class="ikincil" data-t="profil"></button>
     </div>
     <div id="konumMesaj" role="status"></div>
   </header>
 
   <main>
-    <section class="gok" id="gok" aria-label="Saat ve ezan vakitleri">
+    <section class="gok cam" id="gok">
       <div class="gok-ust">
         <div>
+          <div id="selam"></div>
+          <div id="kimlik"></div>
           <div id="yer"></div>
           <div id="saat">--:--:--</div>
           <div id="tarih"></div>
           <div id="hicri"></div>
         </div>
-        <div id="geriSayim">Yükleniyor...</div>
+        <div id="geriSayim">...</div>
       </div>
       <div class="cizelge" id="cizelge" aria-hidden="true"></div>
       <ul class="vakitler" id="vakitler"></ul>
-      <div class="ezan">
-        <button id="ses">Ezan sesini aç</button>
-        <button id="durdur" class="ikincil">Durdur</button>
-        <span id="sesMesaj">Ezanın okunması için sesi açın ve sayfayı açık tutun.</span>
+      <div class="ezan" id="ezanSerit" hidden>
+        <button id="ses"></button>
+        <button id="durdur" class="ikincil" data-t="sesDurdur"></button>
+        <span id="sesMesaj"></span>
         <audio id="ezan" src="ezan.mp3" preload="none"></audio>
       </div>
     </section>
 
+    <section class="takvim cam" id="takvimKart" aria-labelledby="tkBaslik">
+      <div class="tk-ust">
+        <h2 id="tkBaslik" data-t="takvim"></h2>
+        <div class="tk-ay">
+          <button id="oncekiAy" class="ikincil" aria-label="‹">‹</button>
+          <div id="ayAdi" aria-live="polite"></div>
+          <button id="sonrakiAy" class="ikincil" aria-label="›">›</button>
+          <button id="bugunBtn" class="ikincil" data-t="bugun"></button>
+        </div>
+      </div>
+      <div class="tk-arac">
+        <div id="cipler" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+        <label class="alan" style="margin-inline-start:auto"><span data-t="hicriDuzelt"></span>
+          <select id="hicriKayma"><option value="-1">-1</option><option value="0" selected>0</option><option value="1">+1</option></select></label>
+      </div>
+      <div class="tk-govde">
+        <div><div class="izgara" id="izgara"></div></div>
+        <div class="liste" id="liste"></div>
+      </div>
+      <p class="yaklasik" id="yaklasik"></p>
+    </section>
+
     <div class="alt">
-      <section class="kart">
-        <h2>Hava durumu</h2>
-        <div id="hava">Yükleniyor...</div>
+      <section class="kart cam">
+        <h2 data-t="hava"></h2>
+        <div id="hava"></div>
         <div class="gunler" id="gunler"></div>
       </section>
-      <section class="kart">
-        <h2>Ajanda ve notlar</h2>
-        <input type="date" id="notTarihi" aria-label="Not tarihi">
-        <textarea id="notAlani" aria-label="Not" placeholder="Bu tarih için notunuzu yazın"></textarea>
+      <section class="kart cam">
+        <h2 data-t="notlar"></h2>
+        <input type="date" id="notTarihi" aria-label="Date">
+        <textarea id="notAlani" aria-label="Note"></textarea>
         <div class="butonlar">
-          <button id="kaydet">Kaydet</button>
-          <button id="degistir" class="ikincil">Değiştir</button>
-          <button id="sil" class="sil">Sil</button>
-          <button id="yedekAl" class="ikincil">Yedek al</button>
-          <button id="yedekYukle" class="ikincil">Yedek yükle</button>
+          <button id="kaydet" data-t="kaydet"></button>
+          <button id="degistir" class="ikincil" data-t="degistir"></button>
+          <button id="sil" class="sil" data-t="sil"></button>
+          <button id="yedekAl" class="ikincil" data-t="yedekAl"></button>
+          <button id="yedekYukle" class="ikincil" data-t="yedekYukle"></button>
           <input type="file" id="dosya" accept=".json" hidden>
         </div>
         <div id="mesaj" role="status"></div>
-        <div class="soluk">Notlar yalnızca bu cihazın tarayıcısında saklanır.</div>
         <div id="notListesi"></div>
       </section>
     </div>
   </main>
 
   <footer>
-    Vakitler: <a href="https://aladhan.com" target="_blank" rel="noopener">AlAdhan</a> (Diyanet yöntemi, resmi takvimden birkaç dakika farklı olabilir).
-    Hava: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>.
-    İlçe konumu: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap katkıda bulunanlar</a>.
+    <a href="https://aladhan.com" target="_blank" rel="noopener">AlAdhan</a> ·
+    <a href="https://www.hebcal.com" target="_blank" rel="noopener">Hebcal</a> ·
+    <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> ·
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> ·
+    <a href="https://mymemory.translated.net" target="_blank" rel="noopener">MyMemory</a>
   </footer>
 </div>
 
+<dialog id="profilDg" aria-labelledby="pBaslik">
+  <form class="dg" id="profilForm" method="dialog">
+    <h2 id="pBaslik" data-t="profil"></h2>
+    <div class="iki-sutun">
+      <label class="alan"><span data-t="ad"></span><input id="pAd" autocomplete="off" maxlength="40"></label>
+      <label class="alan"><span data-t="soyad"></span><input id="pSoyad" autocomplete="off" maxlength="40"></label>
+    </div>
+    <label class="alan"><span data-t="yas"></span><input id="pYas" type="number" min="0" max="120" inputmode="numeric"></label>
+    <div class="iki-sutun">
+      <label class="alan"><span data-t="din"></span><select id="pDin"></select></label>
+      <label class="alan"><span data-t="mezhep"></span><select id="pMezhep"></select></label>
+    </div>
+    <p class="soluk" id="profilNot"></p>
+    <div class="butonlar">
+      <button type="button" id="pAtla" class="ikincil" data-t="atla"></button>
+      <button type="submit" id="pKaydet" data-t="kaydet"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="olayDg" aria-labelledby="oBaslik">
+  <div class="dg">
+    <div class="bar" id="oBar"></div>
+    <h2 id="oBaslik"></h2>
+    <div id="oEtiket"></div>
+    <div class="soluk" id="oTarih"></div>
+    <p id="olayAciklama"></p>
+    <div class="soluk" id="oCeviriNot"></div>
+    <div class="butonlar"><button id="oKapat" class="ikincil" data-t="kapat"></button></div>
+  </div>
+</dialog>
+
 <script>
-// ---------- ŞEHİRLER (ad, enlem, boylam) ----------
+// ===== TAKVİM HESAPLARI (tarayıcıda ve node'da çalışır) =====
+const DAY = 86400000, rad = Math.PI / 180;
+const mod = (a, n) => ((a % n) + n) % n;
+const jc = ms => (ms / DAY + 2440587.5 - 2451545) / 36525;
+
+function sunLon(ms){
+  const T = jc(ms), L0 = 280.46646 + 36000.76983 * T, M = (357.52911 + 35999.05029 * T) * rad;
+  const C = (1.914602 - 0.004817 * T) * Math.sin(M) + 0.019993 * Math.sin(2 * M) + 0.000289 * Math.sin(3 * M);
+  return mod(L0 + C - 0.00569 - 0.00478 * Math.sin((125.04 - 1934.136 * T) * rad), 360);
+}
+function moonLon(ms){
+  const T = jc(ms);
+  const Lp = 218.3164477 + 481267.88123421 * T, D = (297.8501921 + 445267.1114034 * T) * rad,
+        M = (357.5291092 + 35999.0502909 * T) * rad, Mp = (134.9633964 + 477198.8675055 * T) * rad,
+        F = (93.2720950 + 483202.0175233 * T) * rad, s = Math.sin;
+  const sum = 6288774 * s(Mp) + 1274027 * s(2 * D - Mp) + 658314 * s(2 * D) + 213618 * s(2 * Mp) - 185116 * s(M)
+    - 114332 * s(2 * F) + 58793 * s(2 * D - 2 * Mp) + 57066 * s(2 * D - M - Mp) + 53322 * s(2 * D + Mp)
+    + 45758 * s(2 * D - M) - 40923 * s(M - Mp) - 34720 * s(D) - 30383 * s(M + Mp) + 15327 * s(2 * D - 2 * F)
+    - 12528 * s(Mp + 2 * F) + 10980 * s(Mp - 2 * F) + 10675 * s(4 * D - Mp) + 10034 * s(3 * Mp)
+    + 8548 * s(4 * D - 2 * Mp) - 7888 * s(2 * D + M - Mp) - 6766 * s(2 * D + M) - 5163 * s(D - Mp)
+    + 4987 * s(D + M) + 4036 * s(2 * D - M + Mp) + 3994 * s(2 * D + 2 * Mp);
+  return mod(Lp + sum / 1e6, 360);
+}
+const elong = ms => mod(moonLon(ms) - sunLon(ms), 360);
+const sgn = ms => mod(elong(ms) + 180, 360) - 180;   // -180..180, yeni ayda 0'dan geçer
+
+// [from, to] aralığındaki yeni ay anları (ms)
+function yeniAylar(from, to){
+  const out = []; let t = from, prev = sgn(t);
+  for (t += 6 * 3600e3; t < to; t += 6 * 3600e3){
+    const cur = sgn(t);
+    if (prev < 0 && cur >= 0 && cur - prev < 90){
+      let a = t - 6 * 3600e3, b = t;
+      for (let i = 0; i < 30; i++){ const m = (a + b) / 2; if (sgn(m) < 0) a = m; else b = m; }
+      out.push((a + b) / 2);
+    }
+    prev = cur;
+  }
+  return out;
+}
+
+const isoUTC = ms => new Date(ms).toISOString().slice(0, 10);
+const isoZone = (ms, offH) => new Date(ms + offH * 3600e3).toISOString().slice(0, 10);
+const addDays = (iso, n) => isoUTC(Date.parse(iso + "T00:00:00Z") + n * DAY);
+
+// ---------- HİNDU AY-GÜNEŞ TAKVİMİ ----------
+const HM = ["Chaitra","Vaishakha","Jyeshtha","Ashadha","Shravana","Bhadrapada","Ashvin","Kartik","Margashirsha","Pausha","Magha","Phalguna"];
+function hinduAylari(y){ y = +y;
+  const nm = yeniAylar(Date.UTC(y - 1, 9, 1), Date.UTC(y + 1, 2, 15));
+  const rashi = ms => Math.floor(mod(sunLon(ms) - (23.853 + 0.01397 * (y - 2000)), 360) / 30);
+  const ay = [];
+  for (let i = 0; i < nm.length - 1; i++){
+    const r = rashi(nm[i]), r2 = rashi(nm[i + 1]);
+    ay.push({bas: nm[i], son: nm[i + 1], ad: HM[(r + 1) % 12], adhik: r === r2});
+  }
+  return ay;
+}
+const REF = {R: 6, M: 12, E: 18.5, N: 23.75};   // Hindistan saati (IST) referans anları
+function hinduGun(y, kural){   // kural: "Kartik-S-15@E"
+  const [ad, pak, t, ref] = kural.split(/[-@]/), hedef = (pak === "S" ? 0 : 15) + +t, bulunan = [];
+  for (const a of hinduAylari(y)){
+    if (a.ad !== ad || a.adhik) continue;
+    const d0 = Math.floor((a.bas + 5.5 * 3600e3) / DAY) - 1;
+    let onceki = null;
+    for (let d = d0; d < d0 + 33; d++){
+      const ms = d * DAY + REF[ref || "R"] * 3600e3 - 5.5 * 3600e3;
+      if (ms < a.bas || ms >= a.son) continue;
+      const t0 = Math.floor(elong(ms) / 12) + 1, mt = (a.son - a.bas) > 0 ? t0 + (elong(ms) < 0 ? 0 : 0) : t0;
+      const tt = (Math.floor(((elong(ms) - elong(a.bas + 1) + 360) % 360) / 12)) + 1;  // aya göre tithi (1-30)
+      if (tt === hedef){ bulunan.push(isoUTC(d * DAY)); break; }
+      if (tt > hedef){ bulunan.push(isoUTC((onceki === null ? d : d - 1) * DAY)); break; }
+      onceki = d;
+    }
+  }
+  return bulunan.filter(x => x.startsWith(String(y)));
+}
+
+// ---------- ÇİN AY TAKVİMİ (Çin saati UTC+8) ----------
+function cinAyi(y){
+  const nm = yeniAylar(Date.UTC(y - 1, 10, 1), Date.UTC(y + 1, 1, 28));
+  const ilk = (ms) => { let k = -1; nm.forEach((x, i) => { if (x <= ms) k = i; }); return k; };
+  const yerel = (ay, gun) => ay < 0 ? null : isoZone(nm[ay] + (gun - 1) * DAY, 8);
+  const ekinoks = Date.UTC(y, 2, 20, 12), gunDonumu = Date.UTC(y, 5, 21, 12), sonbahar = Date.UTC(y, 8, 23, 6);
+  const a2 = ilk(ekinoks), a5 = ilk(gunDonumu), a8 = ilk(sonbahar);
+  return {
+    "1": g => yerel(a2 - 1, g), "4": g => yerel(a5 - 1, g), "2": g => yerel(a2, g), "5": g => yerel(a5, g),
+    "7": g => yerel(a8 - 1, g), "8": g => yerel(a8, g), "9": g => yerel(a8 + 1, g)
+  };
+}
+
+// ---------- PASKALYA (Batı ve Ortodoks) ----------
+function paskalya(y){
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4,
+        f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30,
+        i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const ay = Math.floor((h + l - 7 * m + 114) / 31), gun = ((h + l - 7 * m + 114) % 31) + 1;
+  return `${y}-${iki(ay)}-${iki(gun)}`;
+}
+function paskalyaOrtodoks(y){
+  const a = y % 4, b = y % 7, c = y % 19, d = (19 * c + 15) % 30, e = (2 * a + 4 * b - d + 34) % 7,
+        ay = Math.floor((d + e + 114) / 31), gun = ((d + e + 114) % 31) + 1;   // Jülyen tarih
+  return addDays(`${y}-${iki(ay)}-${iki(gun)}`, 13);   // 1900-2099 arası +13 gün
+}
+function iki(n){ return String(n).padStart(2, "0"); }
+function adventBasi(y){
+  const d = new Date(Date.UTC(y, 11, 25)), w = d.getUTCDay();
+  return isoUTC(Date.UTC(y, 11, 25) - ((w === 0 ? 7 : w) + 21) * DAY);
+}
+
+// ---------- HİCRİ VE İBRANİ (Intl ile) ----------
+function gunleriTara(y, takvim, cozumle){
+  const f = new Intl.DateTimeFormat("en-u-ca-" + takvim + "-nu-latn", {timeZone: "UTC", day: "numeric", month: takvim === "hebrew" ? "long" : "numeric", year: "numeric"});
+  const harita = {};
+  for (let d = Date.UTC(y, 0, 1) - 3 * DAY; d < Date.UTC(y + 1, 0, 1) + 3 * DAY; d += DAY){
+    const p = {}; f.formatToParts(d).forEach(x => p[x.type] = x.value);
+    (harita[cozumle(p)] = harita[cozumle(p)] || []).push(isoUTC(d));
+  }
+  return harita;
+}
+const hicriHarita = y => gunleriTara(y, "islamic-umalqura", p => `${+p.month}-${+p.day}`);
+const ibraniHarita = y => gunleriTara(y, "hebrew", p => `${p.month}-${+p.day}`);
+
+// ---------- ANA ÜRETİCİ ----------
+// kural dizgileri: F:12-25  H:9-1  J:Kislev-25  E:-46  OE:0  L:Kartik-S-15@E  C:8-15  X:advent
+function yilOlaylari(y, tanimlar, hicriKayma){
+  const hh = hicriHarita(y), jh = ibraniHarita(y), cin = cinAyi(y), pE = paskalya(y), oE = paskalyaOrtodoks(y), out = [];
+  const ekle = (t, tarih) => { if (tarih && tarih.startsWith(String(y))) out.push({...t, tarih}); };
+  for (const t of tanimlar){
+    const [tur, ...r] = t.kural.split(":"), v = r.join(":");
+    if (tur === "F"){ const [m, d] = v.split("-"); ekle(t, `${y}-${iki(m)}-${iki(d)}`); }
+    else if (tur === "H"){ v.split("|").forEach(k => (hh[k] || []).forEach(x => ekle(t, addDays(x, hicriKayma || 0)))); }
+    else if (tur === "HT"){ (hh["7-1"] || []).forEach(x => { const b = addDays(x, hicriKayma || 0); ekle(t, addDays(b, mod(4 - new Date(b + "T00:00:00Z").getUTCDay(), 7))); }); }
+    else if (tur === "J"){ v.split("|").forEach(k => (jh[k] || []).forEach(x => ekle(t, x))); }
+    else if (tur === "E") ekle(t, addDays(pE, +v));
+    else if (tur === "OE") ekle(t, addDays(oE, +v));
+    else if (tur === "L") hinduGun(String(y), v).forEach(x => ekle(t, x));
+    else if (tur === "LP") hinduGun(String(y), v).forEach(x => ekle(t, addDays(x, 1)));
+    else if (tur === "C"){ const [ay, g] = v.split("-"); if (cin[ay]) ekle(t, cin[ay](+g)); }
+    else if (tur === "X" && v === "advent") ekle(t, adventBasi(y));
+  }
+  return out;
+}
+if (typeof module !== "undefined") module.exports = {yilOlaylari, hinduGun, hicriHarita, ibraniHarita, cinAyi, paskalya, paskalyaOrtodoks, yeniAylar, hinduAylari};
+// ===== ÇEVİRİLER (15 dil) =====
+const DILLER = {tr:"Türkçe",en:"English",zh:"中文",hi:"हिन्दी",es:"Español",fr:"Français",ar:"العربية",bn:"বাংলা",pt:"Português",ru:"Русский",ur:"اردو",id:"Bahasa Indonesia",de:"Deutsch",ja:"日本語",ko:"한국어"};
+const SAG_SOL = ["ar","ur"];
+// Anahtar sırası: her dil için aynı sırayla "|" ile ayrılmış metinler
+const ANAHTAR = ["il","ilce","konum","profil","ad","soyad","yas","din","mezhep","kaydet","atla","merhaba","dinYok","secin","sureKalan","yukleniyor","takvim","bugun","tumu","benim","bugunYok","aciklama","kapat","mezhepOzel","sure","gun","hava","hissedilen","nem","ruzgar","notlar","yedekAl","yedekYukle","degistir","sil","cevriliyor","yaklasik","profilNot","dil","hicriDuzelt","ceviriYok","ses","sesDurdur","bilgiHatasi","sunrise","sunset","vaktineKalan"];
+const CEV = {
+tr:"İl|İlçe|Konumumu kullan|Profil|Ad|Soyad|Yaş|Din|Mezhep|Kaydet|Atla|Merhaba|Din belirtilmedi|Seçin|Bu ana kadar|Yükleniyor...|Uluslararası Dini Takvim|Bugün|Tümü|Benim dinim|Bu gün için özel gün yok|Açıklama|Kapat|Mezhebine özel|Süre|gün|Hava durumu|Hissedilen|Nem|Rüzgâr|Ajanda ve notlar|Yedek al|Yedek yükle|Değiştir|Sil|Çevriliyor...|Tarihler astronomik hesapla bulunur, yerel ilanlara göre ±1 gün sapabilir.|Bilgiler yalnızca açık sayfada tutulur, bir veritabanına veya sunucuya gönderilmez.|Dil|Hicri düzeltme|Bu dilde çeviri alınamadı, İngilizce gösteriliyor.|Ezan sesi|Durdur|Bilgi alınamadı. İnternet bağlantınızı kontrol edin.|Gün doğumu|Gün batımı|vaktine kalan süre",
+en:"Province|District|Use my location|Profile|First name|Last name|Age|Religion|Denomination|Save|Skip|Hello|No religion given|Select|Time since|Loading...|International Religious Calendar|Today|All|My religion|No special day today|Description|Close|For your denomination|Duration|days|Weather|Feels like|Humidity|Wind|Agenda and notes|Back up|Restore|Change|Delete|Translating...|Dates are computed astronomically and may differ by ±1 day from local announcements.|Your details stay on this open page only and are never sent to a database or server.|Language|Hijri adjustment|Translation unavailable, showing English.|Adhan audio|Stop|Could not load data. Check your connection.|Sunrise|Sunset|time remaining",
+zh:"省/州|区|使用我的位置|个人资料|名|姓|年龄|宗教|教派|保存|跳过|你好|未选择宗教|请选择|当前时段|加载中...|国际宗教日历|今天|全部|我的宗教|今天没有特别节日|说明|关闭|适用于你的教派|天数|天|天气|体感|湿度|风|日程和笔记|备份|恢复|修改|删除|翻译中...|日期按天文方法计算，可能与当地公告相差±1天。|你的信息仅保存在当前页面，不会发送到数据库或服务器。|语言|回历调整|无法翻译，显示英文。|宣礼声|停止|无法加载数据，请检查网络。|日出|日落|剩余时间",
+hi:"राज्य|ज़िला|मेरा स्थान उपयोग करें|प्रोफ़ाइल|नाम|उपनाम|आयु|धर्म|संप्रदाय|सहेजें|छोड़ें|नमस्ते|धर्म नहीं बताया|चुनें|अब तक|लोड हो रहा है...|अंतरराष्ट्रीय धार्मिक कैलेंडर|आज|सभी|मेरा धर्म|आज कोई विशेष दिन नहीं|विवरण|बंद करें|आपके संप्रदाय के लिए|अवधि|दिन|मौसम|महसूस|नमी|हवा|कार्यसूची और नोट्स|बैकअप|पुनर्स्थापित|बदलें|हटाएँ|अनुवाद हो रहा है...|तिथियाँ खगोलीय गणना से निकाली जाती हैं, स्थानीय घोषणा से ±1 दिन अलग हो सकती हैं।|आपकी जानकारी केवल इस खुले पृष्ठ पर रहती है, किसी डेटाबेस या सर्वर पर नहीं जाती।|भाषा|हिजरी समायोजन|अनुवाद उपलब्ध नहीं, अंग्रेज़ी दिखाई जा रही है।|अज़ान ध्वनि|रोकें|डेटा लोड नहीं हुआ। कनेक्शन जाँचें।|सूर्योदय|सूर्यास्त|शेष समय",
+es:"Provincia|Distrito|Usar mi ubicación|Perfil|Nombre|Apellido|Edad|Religión|Confesión|Guardar|Omitir|Hola|Sin religión indicada|Seleccione|Hace|Cargando...|Calendario religioso internacional|Hoy|Todas|Mi religión|Hoy no hay día especial|Descripción|Cerrar|Para tu confesión|Duración|días|Clima|Sensación|Humedad|Viento|Agenda y notas|Copia de seguridad|Restaurar|Cambiar|Eliminar|Traduciendo...|Las fechas se calculan astronómicamente y pueden variar ±1 día según el anuncio local.|Tus datos solo permanecen en esta página abierta y nunca se envían a una base de datos o servidor.|Idioma|Ajuste hégira|Traducción no disponible, se muestra inglés.|Sonido del adhan|Detener|No se pudo cargar. Revisa tu conexión.|Amanecer|Atardecer|tiempo restante",
+fr:"Province|District|Utiliser ma position|Profil|Prénom|Nom|Âge|Religion|Confession|Enregistrer|Passer|Bonjour|Religion non indiquée|Choisir|Depuis|Chargement...|Calendrier religieux international|Aujourd'hui|Toutes|Ma religion|Pas de fête aujourd'hui|Description|Fermer|Pour votre confession|Durée|jours|Météo|Ressenti|Humidité|Vent|Agenda et notes|Sauvegarder|Restaurer|Modifier|Supprimer|Traduction...|Les dates sont calculées astronomiquement et peuvent différer de ±1 jour des annonces locales.|Vos informations restent sur cette page ouverte et ne sont jamais envoyées à une base de données ou un serveur.|Langue|Ajustement hégirien|Traduction indisponible, affichage en anglais.|Son de l'adhan|Arrêter|Chargement impossible. Vérifiez votre connexion.|Lever du soleil|Coucher du soleil|temps restant",
+ar:"المحافظة|المنطقة|استخدم موقعي|الملف الشخصي|الاسم|اللقب|العمر|الدين|المذهب|حفظ|تخطي|مرحباً|لم يُحدَّد الدين|اختر|منذ|جارٍ التحميل...|التقويم الديني الدولي|اليوم|الكل|ديني|لا مناسبة خاصة اليوم|الشرح|إغلاق|خاص بمذهبك|المدة|أيام|الطقس|الإحساس|الرطوبة|الرياح|المفكرة والملاحظات|نسخ احتياطي|استعادة|تعديل|حذف|جارٍ الترجمة...|تُحسب التواريخ فلكياً وقد تختلف يوماً عن الإعلانات المحلية.|تبقى بياناتك في هذه الصفحة المفتوحة فقط ولا تُرسل إلى أي قاعدة بيانات أو خادم.|اللغة|تعديل الهجري|الترجمة غير متاحة، يُعرض الإنجليزي.|صوت الأذان|إيقاف|تعذّر تحميل البيانات. تحقق من الاتصال.|الشروق|الغروب|الوقت المتبقي",
+bn:"বিভাগ|জেলা|আমার অবস্থান ব্যবহার করুন|প্রোফাইল|নাম|পদবি|বয়স|ধর্ম|সম্প্রদায়|সংরক্ষণ|এড়িয়ে যান|হ্যালো|ধর্ম উল্লেখ নেই|বেছে নিন|এ পর্যন্ত|লোড হচ্ছে...|আন্তর্জাতিক ধর্মীয় ক্যালেন্ডার|আজ|সব|আমার ধর্ম|আজ বিশেষ দিন নেই|বিবরণ|বন্ধ|আপনার সম্প্রদায়ের জন্য|সময়কাল|দিন|আবহাওয়া|অনুভূত|আর্দ্রতা|বাতাস|এজেন্ডা ও নোট|ব্যাকআপ|পুনরুদ্ধার|পরিবর্তন|মুছুন|অনুবাদ হচ্ছে...|তারিখ জ্যোতির্বিজ্ঞানে গণনা করা, স্থানীয় ঘোষণা থেকে ±১ দিন আলাদা হতে পারে।|আপনার তথ্য শুধু এই খোলা পাতায় থাকে, কোনো ডেটাবেস বা সার্ভারে যায় না।|ভাষা|হিজরি সমন্বয়|অনুবাদ নেই, ইংরেজি দেখানো হচ্ছে।|আজানের শব্দ|থামান|তথ্য লোড হয়নি। সংযোগ দেখুন।|সূর্যোদয়|সূর্যাস্ত|বাকি সময়",
+pt:"Estado|Distrito|Usar minha localização|Perfil|Nome|Sobrenome|Idade|Religião|Denominação|Salvar|Pular|Olá|Religião não informada|Selecione|Há|Carregando...|Calendário religioso internacional|Hoje|Todas|Minha religião|Hoje não há data especial|Descrição|Fechar|Para sua denominação|Duração|dias|Clima|Sensação|Umidade|Vento|Agenda e notas|Fazer backup|Restaurar|Alterar|Excluir|Traduzindo...|As datas são calculadas astronomicamente e podem variar ±1 dia em relação a anúncios locais.|Seus dados ficam só nesta página aberta e nunca são enviados a banco de dados ou servidor.|Idioma|Ajuste do hégira|Tradução indisponível, mostrando inglês.|Som do adhan|Parar|Não foi possível carregar. Verifique a conexão.|Nascer do sol|Pôr do sol|tempo restante",
+ru:"Область|Район|Моё местоположение|Профиль|Имя|Фамилия|Возраст|Религия|Направление|Сохранить|Пропустить|Здравствуйте|Религия не указана|Выберите|Прошло|Загрузка...|Международный религиозный календарь|Сегодня|Все|Моя религия|Сегодня нет особых дней|Описание|Закрыть|Для вашего направления|Длительность|дн.|Погода|Ощущается|Влажность|Ветер|Ежедневник и заметки|Резервная копия|Восстановить|Изменить|Удалить|Перевод...|Даты вычислены астрономически и могут отличаться на ±1 день от местных объявлений.|Ваши данные хранятся только на этой открытой странице и не отправляются в базу данных или на сервер.|Язык|Поправка хиджры|Перевод недоступен, показан английский.|Звук азана|Стоп|Не удалось загрузить данные. Проверьте соединение.|Восход|Закат|осталось",
+ur:"صوبہ|ضلع|میرا مقام استعمال کریں|پروفائل|نام|خاندانی نام|عمر|مذہب|مسلک|محفوظ کریں|چھوڑیں|السلام علیکم|مذہب نہیں بتایا|منتخب کریں|اب تک|لوڈ ہو رہا ہے...|بین الاقوامی مذہبی کیلنڈر|آج|سب|میرا مذہب|آج کوئی خاص دن نہیں|تفصیل|بند کریں|آپ کے مسلک کے لیے|مدت|دن|موسم|محسوس|نمی|ہوا|ایجنڈا اور نوٹس|بیک اپ|بحال کریں|تبدیل کریں|حذف کریں|ترجمہ ہو رہا ہے...|تاریخیں فلکیاتی حساب سے نکالی جاتی ہیں، مقامی اعلان سے ±1 دن مختلف ہو سکتی ہیں۔|آپ کی معلومات صرف اسی کھلے صفحے پر رہتی ہیں، کسی ڈیٹا بیس یا سرور پر نہیں جاتیں۔|زبان|ہجری ترتیب|ترجمہ دستیاب نہیں، انگریزی دکھائی جا رہی ہے۔|اذان کی آواز|روکیں|ڈیٹا لوڈ نہیں ہوا۔ کنکشن چیک کریں۔|طلوعِ آفتاب|غروبِ آفتاب|باقی وقت",
+id:"Provinsi|Kecamatan|Gunakan lokasi saya|Profil|Nama depan|Nama belakang|Usia|Agama|Aliran|Simpan|Lewati|Halo|Agama tidak disebutkan|Pilih|Sejak|Memuat...|Kalender Keagamaan Internasional|Hari ini|Semua|Agama saya|Tidak ada hari khusus hari ini|Penjelasan|Tutup|Khusus aliran Anda|Durasi|hari|Cuaca|Terasa|Kelembapan|Angin|Agenda dan catatan|Cadangkan|Pulihkan|Ubah|Hapus|Menerjemahkan...|Tanggal dihitung secara astronomi dan bisa berbeda ±1 hari dari pengumuman setempat.|Data Anda hanya tersimpan di halaman terbuka ini dan tidak dikirim ke basis data atau server.|Bahasa|Koreksi Hijriah|Terjemahan tidak tersedia, ditampilkan bahasa Inggris.|Suara azan|Hentikan|Gagal memuat data. Periksa koneksi.|Matahari terbit|Matahari terbenam|sisa waktu",
+de:"Provinz|Bezirk|Meinen Standort nutzen|Profil|Vorname|Nachname|Alter|Religion|Konfession|Speichern|Überspringen|Hallo|Keine Religion angegeben|Auswählen|Seit|Wird geladen...|Internationaler Religionskalender|Heute|Alle|Meine Religion|Heute kein besonderer Tag|Beschreibung|Schließen|Für Ihre Konfession|Dauer|Tage|Wetter|Gefühlt|Luftfeuchte|Wind|Terminkalender und Notizen|Sichern|Wiederherstellen|Ändern|Löschen|Übersetze...|Daten werden astronomisch berechnet und können um ±1 Tag von örtlichen Angaben abweichen.|Ihre Angaben bleiben nur auf dieser offenen Seite und werden nie an Datenbank oder Server gesendet.|Sprache|Hidschra-Korrektur|Übersetzung nicht verfügbar, Englisch wird gezeigt.|Adhan-Ton|Stopp|Daten nicht ladbar. Verbindung prüfen.|Sonnenaufgang|Sonnenuntergang|verbleibende Zeit",
+ja:"都道府県|市区町村|現在地を使う|プロフィール|名|姓|年齢|宗教|宗派|保存|スキップ|こんにちは|宗教は未設定|選択|現在の時間帯|読み込み中...|国際宗教カレンダー|今日|すべて|私の宗教|今日は特別な日はありません|説明|閉じる|あなたの宗派向け|日数|日|天気|体感|湿度|風|予定とメモ|バックアップ|復元|変更|削除|翻訳中...|日付は天文計算で求めており、地域の発表と±1日ずれることがあります。|入力内容はこの開いているページ内のみに保持され、データベースやサーバーには送信されません。|言語|ヒジュラ暦補正|翻訳できないため英語で表示します。|アザーンの音|停止|データを読み込めません。接続を確認してください。|日の出|日の入り|残り時間",
+ko:"도|시/군|내 위치 사용|프로필|이름|성|나이|종교|교파|저장|건너뛰기|안녕하세요|종교 미선택|선택|현재 시간대|불러오는 중...|국제 종교 달력|오늘|전체|내 종교|오늘은 특별한 날이 없습니다|설명|닫기|내 교파 전용|기간|일|날씨|체감|습도|바람|일정과 메모|백업|복원|수정|삭제|번역 중...|날짜는 천문학적으로 계산되며 현지 발표와 ±1일 차이날 수 있습니다.|입력한 정보는 열려 있는 이 페이지에만 있으며 데이터베이스나 서버로 전송되지 않습니다.|언어|히즈라 보정|번역할 수 없어 영어로 표시합니다.|아잔 소리|정지|데이터를 불러올 수 없습니다. 연결을 확인하세요.|일출|일몰|남은 시간"
+};
+const HAVA = {
+tr:"Açık|Parçalı bulutlu|Kapalı|Sisli|Çisenti|Yağmurlu|Kar yağışlı|Sağanak|Kar sağanağı|Fırtına",
+en:"Clear|Partly cloudy|Overcast|Fog|Drizzle|Rain|Snow|Showers|Snow showers|Thunderstorm",
+zh:"晴|多云|阴|雾|毛毛雨|雨|雪|阵雨|阵雪|雷暴",
+hi:"साफ़|आंशिक बादल|घने बादल|कोहरा|फुहार|बारिश|बर्फ़बारी|बौछारें|बर्फ़ की बौछारें|आंधी-तूफ़ान",
+es:"Despejado|Parcialmente nublado|Nublado|Niebla|Llovizna|Lluvia|Nieve|Chubascos|Chubascos de nieve|Tormenta",
+fr:"Dégagé|Peu nuageux|Couvert|Brouillard|Bruine|Pluie|Neige|Averses|Averses de neige|Orage",
+ar:"صافٍ|غائم جزئياً|غائم|ضباب|رذاذ|مطر|ثلج|زخات|زخات ثلج|عاصفة رعدية",
+bn:"পরিষ্কার|আংশিক মেঘলা|মেঘাচ্ছন্ন|কুয়াশা|গুঁড়ি বৃষ্টি|বৃষ্টি|তুষারপাত|ঝড়ো বৃষ্টি|তুষার ঝড়|বজ্রঝড়",
+pt:"Limpo|Parcialmente nublado|Nublado|Neblina|Garoa|Chuva|Neve|Pancadas|Pancadas de neve|Tempestade",
+ru:"Ясно|Переменная облачность|Пасмурно|Туман|Морось|Дождь|Снег|Ливень|Снегопад|Гроза",
+ur:"صاف|جزوی ابر آلود|ابر آلود|دھند|پھوار|بارش|برف|بوچھاڑ|برفانی بوچھاڑ|گرج چمک",
+id:"Cerah|Berawan sebagian|Mendung|Berkabut|Gerimis|Hujan|Salju|Hujan deras|Hujan salju|Badai petir",
+de:"Klar|Teils bewölkt|Bedeckt|Nebel|Nieselregen|Regen|Schnee|Schauer|Schneeschauer|Gewitter",
+ja:"晴れ|薄曇り|曇り|霧|霧雨|雨|雪|にわか雨|にわか雪|雷雨",
+ko:"맑음|구름 조금|흐림|안개|이슬비|비|눈|소나기|소낙눈|뇌우"
+};
+// Genel güneş vakitleri (din belirtilmemiş, Budizm, Şamanizm vb.)
+const GUNES6 = {
+tr:"Şafak|Gün doğumu|Öğle|İkindi|Gün batımı|Gece",
+en:"Dawn|Sunrise|Noon|Afternoon|Sunset|Night",
+zh:"黎明|日出|正午|午后|日落|夜晚",
+hi:"भोर|सूर्योदय|दोपहर|अपराह्न|सूर्यास्त|रात",
+es:"Alba|Amanecer|Mediodía|Tarde|Atardecer|Noche",
+fr:"Aube|Lever|Midi|Après-midi|Coucher|Nuit",
+ar:"الفجر|الشروق|الظهر|العصر|الغروب|الليل",
+bn:"ভোর|সূর্যোদয়|দুপুর|অপরাহ্ন|সূর্যাস্ত|রাত",
+pt:"Aurora|Nascer do sol|Meio-dia|Tarde|Pôr do sol|Noite",
+ru:"Рассвет|Восход|Полдень|После полудня|Закат|Ночь",
+ur:"فجر|طلوع|دوپہر|عصر|غروب|رات",
+id:"Fajar|Matahari terbit|Siang|Sore|Matahari terbenam|Malam",
+de:"Morgengrauen|Sonnenaufgang|Mittag|Nachmittag|Sonnenuntergang|Nacht",
+ja:"夜明け|日の出|正午|午後|日の入り|夜",
+ko:"새벽|일출|정오|오후|일몰|밤"
+};
+const DIN_AD = {
+none:{tr:"Belirtmek istemiyorum",en:"Prefer not to say",zh:"不愿透露",hi:"बताना नहीं चाहता",es:"Prefiero no decir",fr:"Préfère ne pas dire",ar:"أفضّل عدم الذكر",bn:"বলতে চাই না",pt:"Prefiro não dizer",ru:"Не хочу указывать",ur:"بتانا نہیں چاہتا",id:"Tidak ingin menyebutkan",de:"Keine Angabe",ja:"回答しない",ko:"밝히고 싶지 않음"},
+islam:{tr:"İslam",en:"Islam",zh:"伊斯兰教",hi:"इस्लाम",es:"Islam",fr:"Islam",ar:"الإسلام",bn:"ইসলাম",pt:"Islamismo",ru:"Ислам",ur:"اسلام",id:"Islam",de:"Islam",ja:"イスラム教",ko:"이슬람교"},
+christian:{tr:"Hristiyanlık",en:"Christianity",zh:"基督教",hi:"ईसाई धर्म",es:"Cristianismo",fr:"Christianisme",ar:"المسيحية",bn:"খ্রিস্টধর্ম",pt:"Cristianismo",ru:"Христианство",ur:"عیسائیت",id:"Kristen",de:"Christentum",ja:"キリスト教",ko:"기독교"},
+judaism:{tr:"Yahudilik",en:"Judaism",zh:"犹太教",hi:"यहूदी धर्म",es:"Judaísmo",fr:"Judaïsme",ar:"اليهودية",bn:"ইহুদি ধর্ম",pt:"Judaísmo",ru:"Иудаизм",ur:"یہودیت",id:"Yahudi",de:"Judentum",ja:"ユダヤ教",ko:"유대교"},
+hindu:{tr:"Hinduizm",en:"Hinduism",zh:"印度教",hi:"हिन्दू धर्म",es:"Hinduismo",fr:"Hindouisme",ar:"الهندوسية",bn:"হিন্দুধর্ম",pt:"Hinduísmo",ru:"Индуизм",ur:"ہندو مت",id:"Hindu",de:"Hinduismus",ja:"ヒンドゥー教",ko:"힌두교"},
+buddhism:{tr:"Budizm",en:"Buddhism",zh:"佛教",hi:"बौद्ध धर्म",es:"Budismo",fr:"Bouddhisme",ar:"البوذية",bn:"বৌদ্ধধর্ম",pt:"Budismo",ru:"Буддизм",ur:"بدھ مت",id:"Buddha",de:"Buddhismus",ja:"仏教",ko:"불교"},
+sikh:{tr:"Sihizm",en:"Sikhism",zh:"锡克教",hi:"सिख धर्म",es:"Sijismo",fr:"Sikhisme",ar:"السيخية",bn:"শিখধর্ম",pt:"Sikhismo",ru:"Сикхизм",ur:"سکھ مت",id:"Sikh",de:"Sikhismus",ja:"シク教",ko:"시크교"},
+jain:{tr:"Jainizm",en:"Jainism",zh:"耆那教",hi:"जैन धर्म",es:"Jainismo",fr:"Jaïnisme",ar:"الجاينية",bn:"জৈনধর্ম",pt:"Jainismo",ru:"Джайнизм",ur:"جین مت",id:"Jainisme",de:"Jainismus",ja:"ジャイナ教",ko:"자이나교"},
+bahai:{tr:"Bahâilik",en:"Bahá'í Faith",zh:"巴哈伊信仰",hi:"बहाई धर्म",es:"Fe bahaí",fr:"Foi bahá'íe",ar:"البهائية",bn:"বাহাই ধর্ম",pt:"Fé Bahá'í",ru:"Бахаизм",ur:"بہائی",id:"Bahá'í",de:"Bahai",ja:"バハーイー教",ko:"바하이교"},
+zoroastrian:{tr:"Zerdüştlük",en:"Zoroastrianism",zh:"琐罗亚斯德教",hi:"पारसी धर्म",es:"Zoroastrismo",fr:"Zoroastrisme",ar:"الزرادشتية",bn:"জরথুস্ত্রবাদ",pt:"Zoroastrismo",ru:"Зороастризм",ur:"زرتشتی",id:"Zoroastrianisme",de:"Zoroastrismus",ja:"ゾロアスター教",ko:"조로아스터교"},
+eastasian:{tr:"Taoizm / Konfüçyüsçülük / Şinto",en:"Taoism / Confucianism / Shinto",zh:"道教/儒家/神道",hi:"ताओ / कन्फ्यूशियस / शिंतो",es:"Taoísmo / Confucianismo / Sintoísmo",fr:"Taoïsme / Confucianisme / Shinto",ar:"الطاوية / الكونفوشيوسية / الشنتو",bn:"তাও / কনফুসীয় / শিন্টো",pt:"Taoísmo / Confucionismo / Xintoísmo",ru:"Даосизм / Конфуцианство / Синто",ur:"تاؤ / کنفیوشس / شنتو",id:"Tao / Konghucu / Shinto",de:"Taoismus / Konfuzianismus / Shinto",ja:"道教・儒教・神道",ko:"도교·유교·신도"},
+shaman:{tr:"Şamanizm / Doğa inançları",en:"Shamanism / Nature faiths",zh:"萨满教/自然信仰",hi:"शमन धर्म / प्रकृति पूजा",es:"Chamanismo / Fes de la naturaleza",fr:"Chamanisme / Cultes de la nature",ar:"الشامانية / ديانات الطبيعة",bn:"শামান ধর্ম / প্রকৃতিপূজা",pt:"Xamanismo / Fés da natureza",ru:"Шаманизм / Природные верования",ur:"شمن مت / فطرت پرستی",id:"Syamanisme / Kepercayaan alam",de:"Schamanismus / Naturreligionen",ja:"シャーマニズム・自然信仰",ko:"샤머니즘·자연신앙"}
+};
+const RENK = {islam:"#34d399",christian:"#60a5fa",judaism:"#a5b4fc",hindu:"#fb923c",buddhism:"#fbbf24",sikh:"#f472b6",jain:"#a3e635",bahai:"#22d3ee",zoroastrian:"#f87171",eastasian:"#e879f9",shaman:"#2dd4bf"};
+// Mezhepler: [anahtar, grup, tr, en]
+const MEZHEPLER = {
+islam:[["hanafi","sunni","Sünni – Hanefi","Sunni – Hanafi"],["shafii","sunni","Sünni – Şafii","Sunni – Shafi'i"],["maliki","sunni","Sünni – Maliki","Sunni – Maliki"],["hanbali","sunni","Sünni – Hanbeli","Sunni – Hanbali"],["twelver","shia","Şii – On İki İmam (Caferi)","Shia – Twelver (Ja'fari)"],["ismaili","shia","Şii – İsmaili","Shia – Ismaili"],["zaidi","shia","Şii – Zeydi","Shia – Zaidi"],["alevi","alevi","Alevi-Bektaşi","Alevi-Bektashi"],["ibadi","ibadi","İbadi","Ibadi"],["sufi","sunni","Tasavvuf / Sufi","Sufi"]],
+christian:[["catholic","catholic","Katolik","Catholic"],["orthodox","orthodox","Ortodoks","Eastern Orthodox"],["protestant","protestant","Protestan","Protestant"],["anglican","protestant","Anglikan","Anglican"],["armenian","armenian","Ermeni Apostolik","Armenian Apostolic"],["coptic","coptic","Kıpti / Etiyopya Tewahedo","Coptic / Ethiopian Tewahedo"]],
+judaism:[["orthodox","orthodox","Ortodoks","Orthodox"],["hasidic","hasidic","Hasidik","Hasidic"],["conservative","conservative","Muhafazakâr","Conservative"],["reform","reform","Reform","Reform"],["karaite","karaite","Karay","Karaite"],["samaritan","samaritan","Samiri","Samaritan"]],
+hindu:[["vaishnava","vaishnava","Vaişnava","Vaishnava"],["shaiva","shaiva","Şaiva","Shaiva"],["shakta","shakta","Şakta","Shakta"],["smarta","smarta","Smarta","Smarta"]],
+buddhism:[["theravada","theravada","Theravada","Theravada"],["mahayana","mahayana","Mahayana","Mahayana"],["vajrayana","vajrayana","Vajrayana (Tibet)","Vajrayana (Tibetan)"],["zen","mahayana","Zen","Zen"]],
+sikh:[["sikh","sikh","Sih","Sikh"]],
+jain:[["svetambara","svetambara","Svetambara","Svetambara"],["digambara","digambara","Digambara","Digambara"]],
+bahai:[["bahai","bahai","Bahâî","Bahá'í"]],
+zoroastrian:[["parsi","zor","Zerdüşt / Pars","Zoroastrian / Parsi"]],
+eastasian:[["tao","tao","Taoizm","Taoism"],["confucian","confucian","Konfüçyüsçülük","Confucianism"],["shinto","shinto","Şinto","Shinto"],["chinesefolk","tao","Çin halk inancı","Chinese folk religion"]],
+shaman:[["tengri","tengri","Tengricilik (Türk)","Tengrism (Turkic)"],["mongol","mongol","Moğol / Sibirya şamanizmi","Mongolian / Siberian shamanism"],["muism","muism","Kore Muismi","Korean Muism"],["pagan","pagan","Neo-pagan / Kelt","Neo-pagan / Celtic"]]
+};
+// ===== ÖZEL GÜNLER – 1. bölüm: İslam, Hristiyanlık, Yahudilik =====
+// E(id, din, gruplar, kural, İngilizce ad, Türkçe ad, İngilizce açıklama, Türkçe açıklama, gün sayısı)
+const OLAYLAR = [];
+const E = (id, rel, grp, kural, en, tr, de, dt, n) => OLAYLAR.push({id, rel, grp: grp === "*" ? [] : grp.split(","), kural, ad: {en, tr}, ac: {en: de, tr: dt}, n: n || 1});
+
+// ---- İSLAM ----
+E("hijri","islam","*","H:1-1","Islamic New Year (Hijri)","Hicri Yılbaşı","Marks the first day of Muharram, the start of the Islamic lunar year. It commemorates the Prophet Muhammad's migration (Hijra) from Mecca to Medina in 622 CE.","Muharrem ayının ilk günü, İslami ay yılının başlangıcıdır. Hz. Muhammed'in 622'de Mekke'den Medine'ye hicretini anar.");
+E("ashura","islam","sunni,sufi,ibadi","H:1-10","Day of Ashura","Aşure Günü","The tenth of Muharram. Sunni Muslims often fast, remembering Moses' deliverance from Pharaoh; in Turkey it is also marked by sharing aşure pudding.","Muharrem'in onuncu günü. Sünniler genellikle oruç tutar, Hz. Musa'nın kurtuluşunu anar; Türkiye'de aşure tatlısı dağıtılır.");
+E("ashura_shia","islam","shia,alevi","H:1-10","Ashura – Martyrdom of Imam Hussein","Aşure – Kerbela Şehitleri Anması","Shia and Alevi Muslims mourn Imam Hussein, grandson of the Prophet, killed at Karbala in 680 CE. It is the climax of the Muharram mourning period.","Şii ve Alevi Müslümanlar, 680'de Kerbela'da şehit edilen Hz. Hüseyin'i yas ile anar. Muharrem yasının doruk günüdür.");
+E("muharram_fast","islam","alevi","H:1-1","Muharram Fast (Alevi)","Muharrem Orucu (Alevi)","Alevi-Bektashi believers keep a twelve-day fast and abstain from certain foods to share the suffering of Karbala.","Alevi-Bektaşiler Kerbela'daki acıya ortak olmak için on iki gün oruç tutar.",12);
+E("arbaeen","islam","shia","H:2-20","Arbaeen","Erbain (Kerbela Kırkı)","Marks forty days after Ashura. Millions of Shia pilgrims walk to Karbala, Iraq, in one of the world's largest gatherings.","Aşura'dan kırk gün sonrasıdır. Milyonlarca Şii hacı Irak'taki Kerbela'ya yürür; dünyanın en büyük toplanmalarından biridir.");
+E("mawlid","islam","sunni,sufi,ibadi","H:3-12","Mawlid al-Nabi (Prophet's Birthday)","Mevlid Kandili / Peygamberin Doğumu","Celebrates the birth of the Prophet Muhammad on 12 Rabi' al-awwal with prayers, recitations and charity. Turkey observes the night before as Mevlid Kandili.","Hz. Muhammed'in Rebiülevvel'in 12'sindeki doğumu dua, mevlit ve hayırla anılır. Türkiye'de bir önceki gece Mevlid Kandili'dir.");
+E("mawlid_shia","islam","shia","H:3-17","Mawlid (Shia date)","Mevlid (Şii tarihi)","Shia Muslims celebrate the Prophet's birth on 17 Rabi' al-awwal, also the birthday of Imam Ja'far al-Sadiq. The week from 12 to 17 is called Unity Week.","Şiiler Peygamber'in doğumunu 17 Rebiülevvel'de kutlar; bu gün İmam Cafer-i Sadık'ın da doğum günüdür.");
+E("regaib","islam","sunni,sufi","HT","Regaib Kandili","Regaib Kandili","The first Thursday night of Rajab, opening the 'Three Holy Months' (Rajab, Sha'ban, Ramadan). A night of prayer and repentance in the Turkish tradition.","Recep ayının ilk Cuma gecesi, Üç Aylar'ın başlangıcıdır. Türk geleneğinde dua ve tövbe gecesidir.");
+E("raghaib_ali","islam","shia","H:7-13","Birthday of Imam Ali","İmam Ali'nin Doğum Günü","Shia Muslims celebrate the birth of Imam Ali ibn Abi Talib inside the Kaaba on 13 Rajab.","Şiiler, Hz. Ali'nin 13 Recep'te Kâbe'de doğumunu kutlar.");
+E("miraj","islam","sunni,sufi,alevi","H:7-26","Mi'raj Kandili","Miraç Kandili","The night of the Prophet's ascension through the heavens (Isra and Mi'raj), when the five daily prayers were prescribed.","Hz. Peygamber'in göğe yükseldiği geceyi anar; beş vakit namaz bu gecede farz kılınmıştır.");
+E("mabath","islam","shia","H:7-27","Mab'ath (Start of Revelation)","Mebas (Vahyin Başlangıcı)","Anniversary of the first revelation to the Prophet Muhammad in the cave of Hira, observed on 27 Rajab by Shia Muslims.","Hz. Peygamber'e Hira Mağarası'nda ilk vahyin gelişi; Şiiler 27 Recep'te kutlar.");
+E("berat","islam","sunni,sufi","H:8-14","Berat Kandili","Berat Kandili","The night of mid-Sha'ban, believed to be when annual destinies are recorded and sins forgiven. Observed with prayer and fasting the next day.","Şaban ayının ortasındaki gece; kulların yıllık kaderinin yazıldığına ve bağışlanmanın arttığına inanılır.");
+E("nisf_shaban","islam","shia","H:8-15","Birthday of Imam al-Mahdi (15 Sha'ban)","Şaban'ın 15'i – İmam Mehdi'nin Doğumu","Twelver Shia celebrate the birth of the twelfth Imam, al-Mahdi, with lights and festivities.","On İki İmam Şiileri, on ikinci İmam Mehdi'nin doğumunu ışıklandırma ve şenliklerle kutlar.");
+E("ramadan","islam","*","H:9-1","Start of Ramadan","Ramazan Başlangıcı","The month of daily fasting from dawn to sunset, prayer and charity, commemorating the first revelation of the Qur'an.","Şafaktan gün batımına oruç, ibadet ve hayır ayı; Kur'an'ın ilk inişini anar.",30);
+E("qadr","islam","sunni,sufi,ibadi","H:9-26","Laylat al-Qadr (Night of Power)","Kadir Gecesi","Believed to be the night the Qur'an was first revealed, 'better than a thousand months'. Sought on the odd nights of the last ten days of Ramadan.","Kur'an'ın indirildiği, 'bin aydan hayırlı' sayılan gece. Ramazan'ın son on gününün tek gecelerinde aranır.");
+E("qadr_shia","islam","shia","H:9-23","Laylat al-Qadr (Shia, 23 Ramadan)","Kadir Gecesi (Şii, 23 Ramazan)","Shia Muslims emphasise the 19th, 21st and especially the 23rd night of Ramadan for night-long prayer.","Şiiler 19, 21 ve özellikle 23. geceyi sabaha kadar ibadetle geçirir.");
+E("eid_fitr","islam","*","H:10-1","Eid al-Fitr (Ramazan Bayramı)","Ramazan Bayramı","The 'Festival of Breaking the Fast' after Ramadan: special prayers, family visits, gifts and charity (zakat al-fitr).","Ramazan orucunun bitişini kutlayan bayram: bayram namazı, aile ziyaretleri, hediyeler ve fitre.",3);
+E("arafa","islam","*","H:12-9","Day of Arafah","Arefe / Arafat Günü","The day pilgrims stand on Mount Arafat, the core of the Hajj. Others fast to earn forgiveness for the year before and after.","Hacıların Arafat'ta vakfe yaptığı gün, haccın özü. Hacda olmayanlar oruç tutar.");
+E("eid_adha","islam","*","H:12-10","Eid al-Adha (Kurban Bayramı)","Kurban Bayramı","The 'Festival of Sacrifice' commemorates Abraham's willingness to sacrifice his son. Animals are sacrificed and the meat shared with family and the poor.","İbrahim'in oğlunu kurban etmeye hazır oluşunu anar. Kurban kesilir, et akraba ve yoksullarla paylaşılır.",4);
+E("ghadir","islam","shia,alevi","H:12-18","Eid al-Ghadir","Gadir-i Hum Bayramı","Commemorates the Prophet's declaration at Ghadir Khumm naming Ali as mawla. A major festival for Shia and Alevi Muslims.","Hz. Peygamber'in Gadir-i Hum'da Hz. Ali'yi 'mevla' ilan edişini anar; Şii ve Alevi dünyasında büyük bayramdır.");
+E("nevruz_alevi","islam","alevi","F:3-21","Nevruz (Alevi)","Nevruz (Alevi)","Spring equinox and new year in Persian, Turkic and Alevi tradition, also linked to Imam Ali's birthday in Alevi belief. Celebrated with fires and gatherings.","Fars, Türk ve Alevi geleneğinde bahar gelişi ve yeni gün; Alevi inancında Hz. Ali'nin doğum günü olarak da anılır.");
+E("hizir","islam","alevi","F:2-13","Hızır Fast","Hızır Orucu","A three-day Alevi fast in mid-February honouring Hızır, the saint who helps people in need.","Şubat ortasında tutulan, ihtiyaç sahiplerinin yardımına koşan Hızır'a adanmış üç günlük Alevi orucu.",3);
+E("hidirellez","islam","alevi,sunni,sufi","F:5-6","Hıdırellez","Hıdırellez","Folk celebration of the arrival of spring, the meeting of the prophets Hızır and İlyas on earth. People make wishes and jump over fires.","Hızır ile İlyas'ın yeryüzünde buluştuğuna inanılan bahar bayramı; dilekler tutulur, ateş üstünden atlanır.");
+E("hacibektas","islam","alevi","F:8-16","Hacı Bektaş Veli Commemoration","Hacı Bektaş Veli Anma Törenleri","Annual commemoration (16–18 August) of the 13th-century Anatolian mystic Hacı Bektaş Veli in Nevşehir, central to Alevi-Bektashi culture.","13. yüzyıl Anadolu ermişi Hacı Bektaş Veli'yi Nevşehir'de anma etkinlikleri (16–18 Ağustos).",3);
+E("seb_i_arus","islam","sufi,sunni","F:12-17","Şeb-i Arus (Rumi's Wedding Night)","Şeb-i Arus (Mevlana'yı Anma)","Commemoration of Rumi's death in 1273, seen as his 'union with the Beloved'. Held in Konya with the whirling dervish ceremony (Sema).","Mevlana'nın 1273'teki vefatını, 'Sevgili'ye kavuşma' olarak anma; Konya'da Sema ayinleriyle yapılır.");
+
+// ---- HRİSTİYANLIK ----
+E("christmas","christian","catholic,protestant,orthodox","F:12-25","Christmas","Noel (Hristiyan Doğum Günü)","Celebrates the birth of Jesus Christ. Marked with church services, family gatherings, gifts and decorated trees. Most Orthodox churches on the Revised Julian calendar also keep 25 December.","İsa Mesih'in doğumunu kutlar; ayin, aile buluşması, hediye ve süslü çam ağacıyla anılır. Revize Jülyen takvimini kullanan Ortodoks kiliseler de 25 Aralık'ta kutlar.");
+E("advent","christian","catholic,protestant","X:advent","Advent begins","Advent Başlangıcı","The four weeks before Christmas, a season of prayerful preparation and hope, often marked by an Advent wreath and calendar.","Noel'den önceki dört haftalık hazırlık ve umut dönemi; Advent çelengi ve takvimiyle anılır.");
+E("st_nicholas","christian","catholic,orthodox,protestant","F:12-6","Saint Nicholas Day","Aziz Nikolaos Günü","Honours Nicholas of Myra (Demre, Turkey), the generous bishop who inspired the Santa Claus tradition. Children receive small gifts.","Demre'li (Myra) cömert piskopos Nikolaos'u anar; Noel Baba geleneğine ilham vermiştir, çocuklara küçük hediyeler verilir.");
+E("immaculate","christian","catholic","F:12-8","Immaculate Conception","Meryem'in Lekesiz Gebeliği","Catholic feast teaching that Mary was conceived without original sin.","Katolik inancında Meryem'in günahsız olarak gebe kaldığını anan bayram.");
+E("epiphany","christian","catholic,protestant","F:1-6","Epiphany","Epifani (Üç Kral Bayramı)","Commemorates the visit of the Magi to the infant Jesus, and for many, Christ's revelation to the world.","Üç Müneccim'in bebek İsa'yı ziyaretini ve İsa'nın dünyaya görünüşünü anar.");
+E("armenian_christmas","christian","armenian","F:1-6","Armenian Christmas and Epiphany","Ermeni Noeli ve Vaftiz","The Armenian Apostolic Church has always celebrated Christ's birth and baptism together on 6 January.","Ermeni Apostolik Kilisesi, İsa'nın doğumu ve vaftizini her zaman 6 Ocak'ta birlikte kutlar.");
+E("orthodox_christmas","christian","orthodox,coptic","F:1-7","Orthodox Christmas (Julian calendar)","Ortodoks Noeli (Jülyen takvimi)","Churches that follow the Julian calendar (Russian, Serbian, Coptic, Ethiopian and others) celebrate Christmas on 7 January.","Jülyen takvimini izleyen kiliseler (Rus, Sırp, Kıpti, Etiyopya vb.) Noel'i 7 Ocak'ta kutlar.");
+E("theophany","christian","orthodox,coptic","F:1-19","Theophany (Timkat)","Teofani (Timkat)","Commemorates the baptism of Jesus in the Jordan. Water is blessed; in Ethiopia the festival is called Timkat.","İsa'nın Ürdün Nehri'nde vaftizini anar; sular kutsanır. Etiyopya'da Timkat adıyla kutlanır.");
+E("candlemas","christian","catholic,protestant,orthodox","F:2-2","Candlemas (Presentation of the Lord)","Şamdan Bayramı","Marks the presentation of Jesus at the Temple, forty days after Christmas. Candles are blessed.","İsa'nın Noel'den kırk gün sonra Tapınak'a sunuluşunu anar; mumlar kutsanır.");
+E("annunciation","christian","catholic,orthodox,protestant,armenian","F:3-25","Annunciation","Müjdeleme Günü","Commemorates the angel Gabriel announcing to Mary that she would bear Jesus.","Cebrail'in Meryem'e İsa'yı doğuracağını müjdelemesini anar.");
+E("ash_wed","christian","catholic,protestant","E:-46","Ash Wednesday","Küllerin Çarşambası","First day of Lent, forty days of fasting, prayer and repentance before Easter. Ashes are placed on foreheads.","Paskalya öncesi kırk günlük oruç, dua ve tövbe dönemi olan Büyük Perhiz'in başlangıcı; alınlara kül sürülür.");
+E("palm_sunday","christian","catholic,protestant","E:-7","Palm Sunday","Palmiye Pazarı","Recalls Jesus' entry into Jerusalem, where crowds laid palm branches before him. Opens Holy Week.","İsa'nın Kudüs'e girişini ve halkın önüne palmiye serişini anar; Kutsal Hafta'yı açar.");
+E("maundy","christian","catholic,protestant","E:-3","Maundy Thursday","Kutsal Perşembe","Commemorates the Last Supper, when Jesus instituted the Eucharist and washed his disciples' feet.","İsa'nın Son Akşam Yemeği'ni, Efkaristiya'yı kuruşunu ve havarilerin ayaklarını yıkamasını anar.");
+E("good_friday","christian","catholic,protestant","E:-2","Good Friday","Kutsal Cuma","Commemorates the crucifixion and death of Jesus Christ; a day of fasting and solemn services.","İsa'nın çarmıha gerilişini ve ölümünü anan, oruç ve ciddi ayinlerle geçen gün.");
+E("easter","christian","catholic,protestant","E:0","Easter","Paskalya","The central feast of Christianity, celebrating the resurrection of Jesus from the dead on the third day. Western churches date it by the Gregorian calendar.","Hristiyanlığın en önemli bayramı; İsa'nın üçüncü gün dirilişini kutlar. Batı kiliseleri Gregoryen takvimine göre belirler.");
+E("orthodox_palm","christian","orthodox,coptic,armenian","OE:-7","Orthodox Palm Sunday","Ortodoks Palmiye Pazarı","Entry of Jesus into Jerusalem, celebrated on the Orthodox calendar.","İsa'nın Kudüs'e girişi, Ortodoks takvimine göre.");
+E("orthodox_friday","christian","orthodox,coptic","OE:-2","Orthodox Good Friday","Ortodoks Kutsal Cuma","The day of Christ's crucifixion in the Orthodox calendar, marked by the burial procession of the epitaphios.","Ortodoks takvimine göre İsa'nın çarmıha gerilişi; epitafios alayıyla anılır.");
+E("orthodox_easter","christian","orthodox,coptic","OE:0","Orthodox Easter (Pascha)","Ortodoks Paskalyası","The 'Feast of Feasts' in Orthodox Christianity, computed with the Julian reckoning, so it often falls after Western Easter.","Ortodoks dünyasının 'bayramların bayramı'; Jülyen hesabıyla bulunduğu için çoğu yıl Batı Paskalyası'ndan sonradır.");
+E("ascension","christian","catholic,protestant","E:39","Ascension Day","Göğe Yükseliş","Forty days after Easter, commemorating Jesus' ascension into heaven.","Paskalya'dan kırk gün sonra İsa'nın göğe yükselişini anar.");
+E("pentecost","christian","catholic,protestant","E:49","Pentecost","Pentikost (Elliler Bayramı)","Fifty days after Easter; recalls the descent of the Holy Spirit on the apostles, often called the birthday of the Church.","Paskalya'dan elli gün sonra Kutsal Ruh'un havarilere inişini anar; Kilise'nin doğum günü sayılır.");
+E("orthodox_pentecost","christian","orthodox,coptic","OE:49","Orthodox Pentecost","Ortodoks Pentikost","Descent of the Holy Spirit, celebrated fifty days after Orthodox Easter.","Ortodoks Paskalyası'ndan elli gün sonra Kutsal Ruh'un inişi.");
+E("corpus_christi","christian","catholic","E:60","Corpus Christi","Corpus Christi (Kutsal Beden Bayramı)","Catholic feast honouring the real presence of Christ in the Eucharist, with solemn processions.","Efkaristiya'daki gerçek varlığı onurlandıran Katolik bayramı; ciddi alaylarla kutlanır.");
+E("vardavar","christian","armenian","E:98","Vardavar","Vardavar","Armenian summer festival, once linked to roses and water, when people playfully splash each other with water.","Gül ve suyla ilişkilendirilen Ermeni yaz bayramı; insanlar birbirine şakayla su atar.");
+E("transfig","christian","catholic,protestant","F:8-6","Transfiguration","Başkalaşım (Transfigürasyon)","Recalls Jesus shining with divine light on the mountain before Peter, James and John. Orthodox on the Julian calendar keep it 19 August.","İsa'nın dağda Petrus, Yakup ve Yuhanna'nın önünde ilahi ışıkla parlamasını anar; Jülyen takvimli Ortodokslar 19 Ağustos'ta kutlar.");
+E("assumption","christian","catholic,orthodox","F:8-15","Assumption of Mary","Meryem'in Göğe Alınışı","Catholic and (Revised Julian) Orthodox feast of the Virgin Mary being taken body and soul into heaven; Julian-calendar churches keep Dormition on 28 August.","Meryem'in beden ve ruhuyla göğe alınışı; Jülyen takvimi kullanan kiliseler Uyku Bayramı'nı 28 Ağustos'ta kutlar.");
+E("coptic_nayrouz","christian","coptic","F:9-11","Nayrouz (Coptic New Year)","Neyruz (Kıpti Yeni Yıl)","Start of the Coptic year, commemorating the martyrs and recalling the ancient Egyptian calendar.","Kıpti yılının başı; şehitleri anar ve eski Mısır takvimine dayanır.");
+E("meskel","christian","coptic","F:9-27","Meskel (Finding of the True Cross)","Meskel (Gerçek Haç'ın Bulunuşu)","Ethiopian and Eritrean festival commemorating Queen Helena's discovery of the True Cross, with a great bonfire (Demera).","Kraliçe Helena'nın Gerçek Haç'ı bulmasını anan Etiyopya ve Eritre bayramı; büyük 'Demera' ateşi yakılır.");
+E("reformation","christian","protestant","F:10-31","Reformation Day","Reform Günü","Marks Martin Luther's Ninety-five Theses of 1517, the beginning of the Protestant Reformation.","Martin Luther'in 1517'de Doksan Beş Tez'i yayımlamasını, Protestan Reformu'nun başlangıcını anar.");
+E("all_saints","christian","catholic,protestant","F:11-1","All Saints' Day","Azizler Günü","Honours all saints, known and unknown. In many countries families visit and decorate graves.","Bilinen bilinmeyen tüm azizleri anar; birçok ülkede aileler mezarlıkları ziyaret eder.");
+E("all_souls","christian","catholic","F:11-2","All Souls' Day","Ölüler Günü","Catholics pray for the souls of the faithful departed.","Katolikler ölen müminlerin ruhları için dua eder.");
+
+// ---- YAHUDİLİK ----
+E("rosh","judaism","*","J:Tishri-1","Rosh Hashanah","Roş Aşana","The Jewish New Year, a time of reflection and judgement. The shofar (ram's horn) is sounded and apples are dipped in honey for a sweet year.","Yahudi Yeni Yılı; muhasebe ve yargı günleri. Şofar çalınır, tatlı bir yıl dileğiyle elma bala batırılır.",2);
+E("yomkippur","judaism","*","J:Tishri-10","Yom Kippur","Yom Kippur (Kefaret Günü)","The Day of Atonement, the holiest day of the Jewish year, observed with a 25-hour fast, prayer and repentance.","Yahudi yılının en kutsal günü; 25 saatlik oruç, dua ve tövbe ile geçer.");
+E("sukkot","judaism","*","J:Tishri-15","Sukkot","Sukot (Çardak Bayramı)","A seven-day harvest festival recalling the wandering in the desert. Families eat in a temporary booth (sukkah) and wave the four species.","Çölde dolaşmayı anan yedi günlük hasat bayramı; aileler geçici çardakta (suka) yemek yer, dört bitki türünü sallar.",7);
+E("shemini","judaism","*","J:Tishri-22","Shemini Atzeret","Şemini Atzeret","The 'eighth day of assembly' following Sukkot, with prayers for rain.","Sukot'u izleyen 'sekizinci gün toplantısı'; yağmur duası edilir.");
+E("simchat","judaism","*","J:Tishri-23","Simchat Torah","Simhat Tora","Celebrates completing the annual cycle of Torah readings and starting anew, with dancing and singing with the scrolls.","Tora okuma döngüsünün tamamlanıp yeniden başlamasını, Tora rulolarıyla dans ve şarkıyla kutlar.");
+E("yud_tes","judaism","hasidic","J:Kislev-19","Yud Tes Kislev (Hasidic New Year)","Yud Tes Kislev (Hasidik Yılbaşı)","Hasidic holiday marking the release of Rabbi Shneur Zalman from prison in 1798, seen as the 'new year of Hasidism'.","1798'de Rabbi Şneur Zalman'ın hapisten çıkışını anan Hasidik bayram; 'Hasidizmin yılbaşı' sayılır.");
+E("hanukkah","judaism","*","J:Kislev-25","Hanukkah","Hanuka","The Festival of Lights recalls the rededication of the Second Temple and the miracle of the oil. A candle is added to the menorah each of eight nights.","Işık Bayramı; İkinci Tapınak'ın yeniden adanışını ve yağ mucizesini anar. Sekiz gece boyunca her gece menoraya bir mum eklenir.",8);
+E("tubishvat","judaism","*","J:Shevat-15","Tu BiShvat","Tu Bişvat (Ağaçlar Yeni Yılı)","The 'New Year of the Trees', celebrated by eating fruits and planting trees.","'Ağaçların Yeni Yılı'; meyve yenir ve ağaç dikilir.");
+E("purim","judaism","*","J:Adar-14|Adar II-14","Purim","Purim","Recalls the rescue of the Jews of Persia from Haman, told in the Book of Esther. Celebrated with costumes, gifts of food and the reading of the Megillah.","İranlı Yahudilerin Haman'dan kurtuluşunu (Ester Kitabı) anar; kostümler, yiyecek hediyeleri ve Megilla okumasıyla kutlanır.");
+E("pesach","judaism","*","J:Nisan-15","Passover (Pesach)","Pesah (Hamursuz Bayramı)","Commemorates the Exodus from Egypt. The Seder meal tells the story, and no leavened bread is eaten for the week.","Mısır'dan Çıkış'ı anar; Seder yemeğinde hikâye anlatılır, hafta boyunca mayalı ekmek yenmez.",8);
+E("shoah","judaism","*","J:Nisan-27","Yom HaShoah","Yom HaŞoa (Soykırım Anma Günü)","Holocaust Remembrance Day, honouring the six million Jews murdered by the Nazis.","Nazilerce katledilen altı milyon Yahudi'yi anma günü.");
+E("atzmaut","judaism","*","J:Iyar-5","Yom HaAtzmaut","Yom HaAtzmaut (Bağımsızlık Günü)","Israeli Independence Day, observed by many Jews worldwide with prayer and celebration.","İsrail Bağımsızlık Günü; dünyadaki birçok Yahudi dua ve kutlamayla anar.");
+E("lagbaomer","judaism","*","J:Iyar-18","Lag BaOmer","Lag BaOmer","A break in the Omer counting period, marked by bonfires, outings and the memory of Rabbi Shimon bar Yochai, especially in Hasidic and Orthodox communities.","Omer sayımı arasında, kamp ateşleri ve gezilerle kutlanan gün; özellikle Hasidik ve Ortodoks cemaatlerde Rabbi Şimon bar Yohay anılır.");
+E("shavuot","judaism","*","J:Sivan-6","Shavuot","Şavuot (Haftalar Bayramı)","Celebrates the giving of the Torah at Sinai and the wheat harvest. Many stay up all night studying and eat dairy foods.","Sina'da Tora'nın verilişini ve buğday hasadını kutlar; çoğu kişi gece boyunca ders çalışır ve süt ürünleri yer.",2);
+E("tishabav","judaism","*","J:Av-9","Tisha B'Av","Tişa BeAv","A fast day mourning the destruction of both Temples in Jerusalem and other tragedies in Jewish history.","Kudüs'teki iki Tapınak'ın yıkılışını ve Yahudi tarihindeki diğer acıları yas tutarak anan oruç günü.");
+E("tubav","judaism","*","J:Av-15","Tu B'Av","Tu BeAv","A minor holiday of love, in modern Israel often called the Jewish Valentine's Day.","Sevgi temalı küçük bayram; günümüz İsrail'inde 'Yahudi Sevgililer Günü' olarak anılır.");
+E("sigd","judaism","*","J:Heshvan-29","Sigd","Sigd","Festival of the Ethiopian Jewish community (Beta Israel) renewing the covenant and the longing for Jerusalem.","Etiyopya Yahudi topluluğunun (Beta İsrail) ahdi yenilediği ve Kudüs özlemini dile getirdiği bayram.");
+// ===== ÖZEL GÜNLER – 2. bölüm: Hinduizm, Budizm, Sihizm, Jainizm =====
+// ---- HİNDUİZM ----
+E("makar","hindu","*","F:1-14","Makar Sankranti / Pongal","Makar Sankranti / Pongal","Harvest festival marking the Sun's move into Capricorn and the start of its northward journey. Celebrated with kite flying, sesame sweets and, in Tamil Nadu, the Pongal feast.","Güneş'in Oğlak burcuna geçişini ve kuzeye yolculuğunun başlangıcını kutlayan hasat bayramı; uçurtma, susam tatlıları ve Tamil Nadu'da Pongal yemeğiyle kutlanır.");
+E("vasant","hindu","*","L:Magha-S-5@R","Vasant Panchami","Vasant Panchami","Welcomes spring and honours Saraswati, goddess of knowledge and arts. People wear yellow and children begin learning.","Baharı karşılar ve bilgi ile sanat tanrıçası Saraswati'yi anar; sarı giyilir, çocuklar eğitime başlar.");
+E("shivaratri","hindu","shaiva,smarta","L:Magha-K-14@N","Maha Shivaratri","Maha Şivaratri","The 'Great Night of Shiva': devotees fast, stay awake through the night, chant and offer water and bel leaves at Shiva lingams.","'Şiva'nın Büyük Gecesi'; bağlılar oruç tutar, gece boyunca uyanık kalır, ilahi söyler ve Şiva lingamına su ve bel yaprağı sunar.");
+E("holi","hindu","*","LP:Phalguna-S-15@E","Holi","Holi (Renkler Bayramı)","The festival of colours celebrating the victory of good over evil (Prahlad and Holika) and the arrival of spring. People throw coloured powder and water.","Hayrın kötülüğe zaferini (Prahlada ve Holika) ve baharı kutlayan renk bayramı; renkli toz ve su atılır.");
+E("ugadi","hindu","*","L:Chaitra-S-1@R","Ugadi / Gudi Padwa (Hindu New Year)","Ugadi / Gudi Padwa (Hindu Yeni Yılı)","New Year of the lunisolar calendar in southern and western India, with neem-jaggery dishes symbolising life's mix of flavours.","Güney ve batı Hindistan'da ay-güneş takviminin yeni yılı; hayatın tatlı ve acı tatlarını simgeleyen neem-jaggery yemeği yenir.");
+E("ramnavami","hindu","vaishnava,smarta","L:Chaitra-S-9@M","Rama Navami","Rama Navami","Celebrates the birth of Lord Rama, the seventh avatar of Vishnu, with readings of the Ramayana, fasting and processions.","Vişnu'nun yedinci avatarı Rama'nın doğumunu Ramayana okumaları, oruç ve alaylarla kutlar.");
+E("hanuman","hindu","vaishnava,smarta","L:Chaitra-S-15@R","Hanuman Jayanti","Hanuman Jayanti","Birthday of Hanuman, the devoted monkey god and symbol of strength and loyalty to Rama.","Güç ve Rama'ya bağlılığın simgesi Hanuman'ın doğum günü.");
+E("akshaya","hindu","*","L:Vaishakha-S-3@R","Akshaya Tritiya","Akshaya Tritiya","An auspicious day believed to bring lasting prosperity; people buy gold and begin new ventures.","Kalıcı refah getirdiğine inanılan uğurlu gün; altın alınır, yeni işlere başlanır.");
+E("rath","hindu","vaishnava","L:Ashadha-S-2@R","Rath Yatra","Rath Yatra (Araba Alayı)","Giant chariots carry Lord Jagannath, his brother and sister through the streets of Puri, drawing millions of devotees.","Dev arabalar Tanrı Jagannath'ı, kardeşini ve kız kardeşini Puri sokaklarında dolaştırır; milyonlarca bağlı katılır.");
+E("gurupurnima","hindu","*","L:Ashadha-S-15@R","Guru Purnima","Guru Purnima","Day to honour spiritual and academic teachers, also the birthday of sage Vyasa. Also observed by Buddhists and Jains.","Manevi ve akademik öğretmenleri anma günü, bilge Vyasa'nın doğum günü; Budistler ve Jainler de anar.");
+E("raksha","hindu","*","L:Shravana-S-15@R","Raksha Bandhan","Raksha Bandhan","Sisters tie a protective thread (rakhi) on their brothers' wrists, and brothers promise to protect them.","Kız kardeşler erkek kardeşlerinin bileğine koruyucu iplik (rakhi) bağlar; erkek kardeşler onları koruma sözü verir.");
+E("janmashtami","hindu","vaishnava","L:Shravana-K-8@N","Krishna Janmashtami","Krişna Janmaştami","Celebrates the birth of Krishna at midnight, with fasting, devotional songs, dance-dramas and the human-pyramid 'Dahi Handi' in Maharashtra.","Krişna'nın gece yarısı doğumunu oruç, ilahiler, dans dramaları ve Maharashtra'da 'Dahi Handi' ile kutlar.");
+E("ganesh","hindu","*","L:Bhadrapada-S-4@M","Ganesh Chaturthi","Ganeş Çaturti","A ten-day festival honouring Ganesha, remover of obstacles. Clay idols are installed, worshipped and finally immersed in water.","Engelleri kaldıran Ganeşa'ya adanmış on günlük bayram; kilden heykeller yerleştirilir, tapılır ve sonunda suya bırakılır.",10);
+E("navratri","hindu","shakta,smarta,vaishnava,shaiva","L:Ashvin-S-1@R","Sharad Navratri","Şarad Navratri","Nine nights dedicated to the goddess Durga in her nine forms, with fasting, garba dances and prayer.","Tanrıça Durga'nın dokuz biçimine adanmış dokuz gece; oruç, garba dansı ve dualarla kutlanır.",9);
+E("durgapuja","hindu","shakta","L:Ashvin-S-8@R","Durga Puja (Ashtami)","Durga Puja (Aştami)","Eastern India's grandest festival: decorated pandals honour Durga's victory over the buffalo demon Mahishasura.","Doğu Hindistan'ın en büyük bayramı; süslü pandallar Durga'nın manda iblis Mahişasura'ya zaferini anar.");
+E("dussehra","hindu","*","L:Ashvin-S-10@M","Dussehra (Vijayadashami)","Dussehra (Vijayadaşami)","Celebrates Rama's victory over Ravana and Durga's over Mahishasura: the triumph of good over evil. Effigies of Ravana are burned.","Rama'nın Ravana'ya, Durga'nın Mahişasura'ya zaferini, iyinin kötüye galibiyetini kutlar; Ravana heykelleri yakılır.");
+E("diwali","hindu","*","L:Ashvin-K-15@E","Diwali (Deepavali)","Diwali (Işıklar Bayramı)","The five-day Festival of Lights: oil lamps, rangoli, fireworks and sweets celebrate the victory of light over darkness and the goddess Lakshmi. Also celebrated by Sikhs, Jains and some Buddhists.","Beş günlük Işık Bayramı: yağ kandilleri, rangoli, havai fişek ve tatlılarla ışığın karanlığa zaferi ve tanrıça Lakşmi kutlanır. Sihler, Jainler ve bazı Budistler de kutlar.",5);
+E("govardhan","hindu","vaishnava","L:Kartik-S-1@R","Govardhan Puja","Govardhan Puja","Recalls Krishna lifting Govardhan Hill to shelter villagers; mountains of food are offered. Also the New Year for many in Gujarat.","Krişna'nın köylüleri korumak için Govardhan Tepesi'ni kaldırışını anar; dağ gibi yiyecek sunulur. Gujarat'ta yeni yıldır.");
+E("chhath","hindu","*","L:Kartik-S-6@R","Chhath Puja","Chhath Puja","Devotees in Bihar and eastern India offer prayers to the Sun god standing in water at sunrise and sunset.","Bihar ve doğu Hindistan'da bağlılar suda durarak gün doğumu ve batımında Güneş tanrısına dua eder.",4);
+E("devdiwali","hindu","shaiva,smarta","L:Kartik-S-15@R","Dev Deepawali / Kartik Purnima","Dev Deepavali / Kartik Purnima","The 'Diwali of the gods': thousands of lamps light the ghats of Varanasi along the Ganges.","'Tanrıların Diwali'si': Varanasi'de Ganj kıyısındaki ghatlarda binlerce kandil yakılır.");
+
+// ---- BUDİZM ----
+E("magha","buddhism","theravada","L:Phalguna-S-15@R","Magha Puja (Makha Bucha)","Magha Puja (Makha Bucha)","Commemorates the spontaneous gathering of 1,250 enlightened monks before the Buddha, when he gave the core teaching of the Ovada Patimokkha.","Buddha'nın önünde kendiliğinden toplanan 1.250 aydınlanmış keşişi ve verdiği temel öğretiyi anar.");
+E("parinirvana","buddhism","mahayana,zen","F:2-15","Parinirvana Day (Nirvana Day)","Parinirvana Günü","Mahayana Buddhists remember the Buddha's passing away and entry into final nirvana at Kushinagar.","Mahayana Budistleri Buddha'nın Kuşinagar'da vefat edip son nirvanaya girişini anar.");
+E("hanamatsuri","buddhism","mahayana,zen","F:4-8","Hanamatsuri (Buddha's Birthday, Japan)","Hanamatsuri (Buddha'nın Doğum Günü, Japonya)","Japanese flower festival: sweet tea (amacha) is poured over a small statue of the infant Buddha.","Japon çiçek bayramı: bebek Buddha heykelinin üzerine tatlı çay (amaça) dökülür.");
+E("buddha_ea","buddhism","mahayana,zen,vajrayana","C:4-8","Buddha's Birthday (East Asia)","Buddha'nın Doğum Günü (Doğu Asya)","Celebrated on the eighth day of the fourth lunar month in China, Korea and Vietnam, with lantern parades and temple ceremonies.","Çin, Kore ve Vietnam'da dördüncü ay kamerinin sekizinci gününde fener alayları ve tapınak törenleriyle kutlanır.");
+E("vesak","buddhism","*","L:Vaishakha-S-15@R","Vesak / Buddha Purnima","Vesak / Buddha Purnima","The most sacred Buddhist festival: the birth, enlightenment and passing of the Buddha, observed at the full moon of Vaisakha. Some countries (e.g. Singapore, Thailand, Malaysia) fix their holiday on a different full moon in leap years.","En kutsal Budist bayramı: Buddha'nın doğumu, aydınlanması ve vefatı, Vaisakha dolunayında anılır. Bazı ülkeler (Singapur, Tayland, Malezya) artık yıllarda başka bir dolunay seçebilir.");
+E("asalha","buddhism","theravada","L:Ashadha-S-15@R","Asalha Puja (Dhamma Day)","Asalha Puja (Dhamma Günü)","Remembers the Buddha's first sermon at Deer Park, which set the Wheel of Dhamma in motion. The rains retreat (Vassa) begins the next day.","Buddha'nın Geyik Parkı'ndaki ilk vaazını anar; ertesi gün yağmur inzivası (Vassa) başlar.");
+E("ullambana","buddhism","mahayana,vajrayana","C:7-15","Ullambana (Ghost Festival)","Ullambana (Hayalet Bayramı)","Mahayana festival of filial piety: food and prayers are offered for ancestors and hungry ghosts, based on the story of Maudgalyayana.","Atalar ve aç hayaletler için yiyecek ve dua sunulan Mahayana bayramı; Maudgalyayana'nın hikâyesine dayanır.");
+E("obon","buddhism","mahayana,zen","F:8-13","Obon","Obon","Japanese Buddhist festival honouring ancestors' spirits, with lanterns, family grave visits and Bon-odori dances.","Atalarının ruhlarını anan Japon Budist bayramı; fenerler, aile mezar ziyaretleri ve Bon-odori dansları.",4);
+E("pavarana","buddhism","theravada","L:Ashvin-S-15@R","Pavarana / Ok Phansa","Pavarana / Ok Phansa","End of the three-month rains retreat; monks invite each other's feedback, followed by the Kathina robe-offering season.","Üç aylık yağmur inzivasının sonu; keşişler birbirinden geri bildirim ister, ardından Kathina cüppe sunma dönemi gelir.");
+E("bodhi","buddhism","mahayana,zen","F:12-8","Bodhi Day (Rohatsu)","Bodhi Günü (Rohatsu)","Commemorates the Buddha's enlightenment beneath the Bodhi tree. Zen monasteries hold an intensive week of meditation (sesshin).","Buddha'nın Bodhi ağacı altındaki aydınlanmasını anar; Zen manastırlarında yoğun meditasyon haftası (sesshin) yapılır.");
+
+// ---- SİHİZM ----
+E("gobindsingh","sikh","*","F:1-5","Guru Gobind Singh Gurpurab","Guru Gobind Singh Gurpurab","Birth anniversary of the tenth Sikh Guru, who founded the Khalsa. Celebrated with kirtan, processions and langar.","Khalsa'yı kuran onuncu Sih Guru'nun doğum yıldönümü; kirtan, alaylar ve langar ile kutlanır.");
+E("maghi","sikh","*","F:1-14","Maghi","Maghi","Remembers the Forty Liberated Ones who died at Muktsar. Pilgrims bathe in the sacred pool at Sri Muktsar Sahib.","Muktsar'da şehit düşen Kırk Kurtulmuş'u anar; hacılar kutsal havuzda yıkanır.");
+E("vaisakhi","sikh","*","F:4-14","Vaisakhi","Vaisakhi","Marks the 1699 founding of the Khalsa by Guru Gobind Singh and the harvest new year. Parades (Nagar Kirtan) are held worldwide.","1699'da Guru Gobind Singh'in Khalsa'yı kuruşunu ve hasat yeni yılını anar; dünya genelinde Nagar Kirtan alayları yapılır.");
+E("arjan","sikh","*","F:6-16","Martyrdom of Guru Arjan Dev","Guru Arjan Dev Şehadeti","Remembers the fifth Guru, compiler of the Adi Granth and builder of the Golden Temple, who was martyred in 1606.","Adi Granth'ı derleyen ve Altın Tapınak'ı yaptıran, 1606'da şehit edilen beşinci Guru'yu anar.");
+E("bandichhor","sikh","*","L:Ashvin-K-15@E","Bandi Chhor Divas","Bandi Chhor Divas","Celebrates Guru Hargobind's release from Gwalior fort together with 52 princes. The Golden Temple is lit with lamps.","Guru Hargobind'in 52 prensle birlikte Gwalior Kalesi'nden kurtuluşunu kutlar; Altın Tapınak kandillerle aydınlatılır.");
+E("nanak","sikh","*","L:Kartik-S-15@R","Guru Nanak Gurpurab","Guru Nanak Gurpurab","The birth anniversary of Guru Nanak, founder of Sikhism, marked with Akhand Path readings, processions and community meals.","Sihizm'in kurucusu Guru Nanak'ın doğum yıldönümü; Akhand Path okumaları, alaylar ve toplu yemeklerle kutlanır.");
+E("tegh","sikh","*","F:11-24","Martyrdom of Guru Tegh Bahadur","Guru Tegh Bahadur Şehadeti","Remembers the ninth Guru, who gave his life in 1675 defending religious freedom.","1675'te dinî özgürlüğü savunurken canını veren dokuzuncu Guru'yu anar.");
+
+// ---- JAİNİZM ----
+E("mahavir","jain","*","L:Chaitra-S-13@R","Mahavir Jayanti","Mahavir Jayanti","Birth of Mahavira, the 24th Tirthankara, who taught non-violence (ahimsa), truthfulness and non-attachment.","24. Tirthankara Mahavira'nın doğumu; şiddetsizlik (ahimsa), doğruluk ve bağlanmamayı öğretmiştir.");
+E("samvatsari","jain","svetambara","L:Bhadrapada-S-4@R","Samvatsari (end of Paryushana)","Samvatsari (Paryushana sonu)","The holiest day of the Svetambara year-end retreat of fasting and reflection; followers ask universal forgiveness ('Micchami Dukkadam').","Svetambara yıl sonu inziva döneminin en kutsal günü; oruç ve iç muhasebe sonrası herkesten af dilenir ('Micchami Dukkadam').");
+E("dasalakshana","jain","digambara","L:Bhadrapada-S-5@R","Das Lakshana Parva","Das Lakşana Parva","Ten-day Digambara festival devoted to ten virtues such as forgiveness, humility, honesty and restraint.","Af, alçakgönüllülük, dürüstlük ve ölçülülük gibi on erdeme adanmış on günlük Digambara bayramı.",10);
+E("jnana","jain","*","L:Kartik-S-5@R","Jnana Panchami","Jnana Panchami","Day to honour knowledge and the sacred Jain scriptures; books are worshipped and displayed.","Bilgiyi ve kutsal Jain metinlerini anma günü; kitaplar sergilenir ve saygıyla anılır.");
+// ===== ÖZEL GÜNLER – 3. bölüm: Bahâîlik, Zerdüştlük, Doğu Asya, Şamanizm ve doğa inançları =====
+// ---- BAHÂÎLİK ----
+E("ayyamiha","bahai","*","F:2-26","Ayyám-i-Há (Intercalary Days)","Ayyâm-ı Hâ (Ara Günler)","Four or five days of gift-giving, hospitality and charity before the Bahá'í fast.","Bahâî orucundan önce dört veya beş gün hediyeleşme, misafirperverlik ve hayır günleridir.",4);
+E("fast_bahai","bahai","*","F:3-2","Bahá'í Fast begins","Bahâî Orucu Başlangıcı","Nineteen days of fasting from sunrise to sunset, a time of spiritual renewal ending at Naw-Rúz.","Gün doğumundan batımına on dokuz gün oruç; Nevruz'da biten bir manevi yenilenme dönemidir.",19);
+E("nawruz_bahai","bahai","*","F:3-20","Naw-Rúz (Bahá'í New Year)","Nevruz (Bahâî Yeni Yılı)","The Bahá'í New Year, at the spring equinox, celebrating renewal and the end of the fast.","Bahar ekinoksunda Bahâî Yeni Yılı; yenilenmeyi ve orucun bitişini kutlar.");
+E("ridvan","bahai","*","F:4-21","Ridván (first day)","Rıdvan (ilk gün)","The twelve-day festival commemorating Bahá'u'lláh's 1863 declaration in the Garden of Ridván. First, ninth and twelfth days are holy days.","Bahâullah'ın 1863'te Rıdvan Bahçesi'ndeki beyanını anan on iki günlük bayram; ilk, dokuzuncu ve on ikinci günler kutsaldır.",12);
+E("bab_decl","bahai","*","F:5-23","Declaration of the Báb","Bab'ın Beyanı","Commemorates the Báb's declaration in Shiraz in 1844, announcing a new divine messenger.","Bab'ın 1844'te Şiraz'da yeni bir ilahi elçinin geleceğini ilan edişini anar.");
+E("baha_asc","bahai","*","F:5-29","Ascension of Bahá'u'lláh","Bahâullah'ın Vefatı","Anniversary of the passing of Bahá'u'lláh in 1892.","Bahâullah'ın 1892'deki vefat yıldönümü.");
+E("bab_mart","bahai","*","F:7-9","Martyrdom of the Báb","Bab'ın Şehadeti","Remembers the execution of the Báb in Tabriz in 1850.","Bab'ın 1850'de Tebriz'de idam edilişini anar.");
+E("covenant","bahai","*","F:11-26","Day of the Covenant","Ahit Günü","Honours 'Abdu'l-Bahá as the Centre of Bahá'u'lláh's Covenant.","Abdülbahâ'nın Bahâullah'ın Ahdi'nin Merkezi olarak anılışı.");
+
+// ---- ZERDÜŞTLÜK ----
+E("sadeh","zoroastrian","*","F:1-30","Sadeh","Sadeh","Midwinter fire festival marking one hundred days before Nowruz, celebrating the discovery of fire and the triumph of light over cold.","Nevruz'dan yüz gün önce kutlanan, ateşin bulunuşunu ve ışığın soğuğa zaferini simgeleyen kış ortası ateş bayramı.");
+E("nowruz_zor","zoroastrian","*","F:3-20","Nowruz","Nevruz","The Persian New Year at the spring equinox, among the holiest Zoroastrian days, with the Haft-sin table.","Bahar ekinoksunda Fars Yeni Yılı; Zerdüştlüğün en kutsal günlerinden biridir, Heft-sin sofrası kurulur.");
+E("tirgan","zoroastrian","*","F:7-4","Tirgan","Tirgan","Summer water festival honouring the angel Tir (Tishtrya) and rain, with water splashing and storytelling.","Yağmur meleği Tir'i (Tiştriya) anan yaz su bayramı; su serpme ve hikâye anlatımı ile kutlanır.");
+E("mehregan","zoroastrian","*","F:10-8","Mehregan","Mehregan","Autumn festival of friendship and love honouring Mithra, celebrating the harvest.","Mitra'yı anan, dostluk ve sevgi temalı sonbahar hasat bayramı.");
+E("yalda","zoroastrian","*","F:12-21","Yalda / Shab-e Chelleh","Yalda / Şeb-i Çelle","The longest night of the year: families stay awake with pomegranates, watermelon and poetry until the sun's rebirth.","Yılın en uzun gecesi: aileler nar, karpuz ve şiirle güneşin yeniden doğuşuna kadar uyanık kalır.");
+
+// ---- DOĞU ASYA: TAOİZM, KONFÜÇYÜSÇÜLÜK, ŞİNTO ----
+E("cny","eastasian","tao,confucian,shinto","C:1-1","Chinese New Year (Spring Festival)","Çin Yeni Yılı (Bahar Bayramı)","The most important Chinese festival: family reunions, red envelopes, lion dances and ancestor offerings, beginning a fifteen-day celebration.","En önemli Çin bayramı: aile buluşmaları, kırmızı zarflar, aslan dansları ve ata sunuları; on beş günlük kutlamayı başlatır.",15);
+E("jade","eastasian","tao","C:1-9","Birthday of the Jade Emperor","Yeşim İmparator'un Doğum Günü","Taoist celebration of the supreme heavenly ruler with incense and offerings at temples.","Tapınaklarda tütsü ve sunularla göksel yüce hükümdarı anan Taoist kutlama.");
+E("lantern","eastasian","tao,confucian","C:1-15","Lantern Festival","Fener Festivali","Ends the New Year season with glowing lanterns, riddles and tangyuan rice balls.","Yeni Yıl dönemini ışıklı fenerler, bilmeceler ve tangyuan pirinç topları ile sona erdirir.");
+E("laozi","eastasian","tao","C:2-15","Birthday of Laozi (Taishang Laojun)","Laozi'nin Doğum Günü","Taoists honour Laozi, the legendary author of the Tao Te Ching, at temples.","Taoistler Tao Te Ching'in efsanevi yazarı Laozi'yi tapınaklarda anar.");
+E("setsubun","eastasian","shinto","F:2-3","Setsubun","Setsubun","Shinto-Buddhist ritual the day before spring: roasted beans are thrown to drive out demons and invite luck.","İlkbahardan bir gün önce, şeytanları kovmak ve şans çağırmak için kavrulmuş fasulye atılan Şinto-Budist ritüeli.");
+E("hinamatsuri","eastasian","shinto","F:3-3","Hinamatsuri (Girls' Day)","Hinamatsuri (Kızlar Günü)","Families display ornamental dolls to pray for girls' health and happiness; rooted in Shinto purification customs.","Aileler kızların sağlığı ve mutluluğu için süs bebekleri sergiler; kökleri Şinto arınma geleneğine dayanır.");
+E("qingming","eastasian","tao,confucian,shinto","F:4-4","Qingming (Tomb-Sweeping Day)","Qingming (Mezar Temizleme Günü)","Families clean ancestors' graves, offer food and burn incense, expressing filial piety central to Confucian ethics.","Aileler ata mezarlarını temizler, yiyecek sunar ve tütsü yakar; Konfüçyüsçü ahlakın merkezindeki evlat saygısını ifade eder.");
+E("dragonboat","eastasian","tao,confucian","C:5-5","Dragon Boat Festival","Ejderha Teknesi Festivali","Remembers the poet-minister Qu Yuan with dragon boat races and zongzi rice dumplings.","Şair-bakan Qu Yuan'ı ejderha teknesi yarışları ve zongzi pirinç hamurlarıyla anar.");
+E("tanabata","eastasian","shinto","F:7-7","Tanabata","Tanabata","Japanese star festival telling of two lovers, Orihime and Hikoboshi, who meet once a year; wishes are written on paper strips.","Yılda bir kez buluşan iki âşık Orihime ve Hikoboşi'nin Japon yıldız bayramı; dilekler kâğıt şeritlere yazılır.");
+E("qixi","eastasian","tao,confucian","C:7-7","Qixi Festival","Qixi Festivali","Chinese 'Double Seventh' festival of the Cowherd and Weaver Girl, often called Chinese Valentine's Day.","Çobanla Dokumacı Kız'ın Çin 'Çifte Yedi' bayramı; çoğu zaman 'Çin Sevgililer Günü' denir.");
+E("zhongyuan","eastasian","tao","C:7-15","Zhongyuan (Ghost Festival)","Zhongyuan (Hayalet Festivali)","Taoist festival when the gates of the underworld open; offerings, paper money and lanterns appease wandering spirits.","Yeraltı kapılarının açıldığı Taoist festival; sunular, kâğıt para ve fenerlerle dolaşan ruhlar yatıştırılır.");
+E("midautumn","eastasian","tao,confucian","C:8-15","Mid-Autumn Festival","Sonbahar Ortası Festivali","Families gather under the full moon to share mooncakes, celebrating harvest and reunion.","Aileler dolunay altında ay pastası paylaşarak hasat ve bir araya gelmeyi kutlar.");
+E("confucius","eastasian","confucian","F:9-28","Birthday of Confucius","Konfüçyüs'ün Doğum Günü","Honours the sage Confucius (551 BCE) with ceremonies at Confucian temples; in Taiwan it is Teachers' Day.","Bilge Konfüçyüs'ü (MÖ 551) Konfüçyüs tapınaklarında anar; Tayvan'da Öğretmenler Günü'dür.");
+E("chongyang","eastasian","tao,confucian","C:9-9","Double Ninth (Chongyang)","Çifte Dokuz (Chongyang)","Day to climb hills, appreciate chrysanthemums and honour elders.","Tepelere tırmanma, kasımpatı seyri ve yaşlıları onurlandırma günü.");
+E("shichigosan","eastasian","shinto","F:11-15","Shichi-Go-San","Şiçi-Go-San","Shinto shrine visits to bless children aged three, five and seven.","Üç, beş ve yedi yaşındaki çocukları kutsamak için Şinto tapınaklarına yapılan ziyaretler.");
+E("niinamesai","eastasian","shinto","F:11-23","Niiname-sai (Harvest Thanksgiving)","Niiname-sai (Hasat Şükrü)","Shinto thanksgiving ritual in which the first rice of the harvest is offered to the kami.","Hasadın ilk pirincinin kami'ye sunulduğu Şinto şükran ritüeli.");
+E("dongzhi","eastasian","tao,confucian","F:12-21","Dongzhi (Winter Solstice)","Dongzhi (Kış Gündönümü)","Yin peaks and yang begins to return; families eat tangyuan or dumplings and honour ancestors.","Yin zirveye ulaşır, yang geri dönmeye başlar; aileler tangyuan veya mantı yer ve ataları anar.");
+E("omisoka","eastasian","shinto","F:12-31","Ōmisoka and Hatsumōde","Ömisoka ve Hatsumode","On New Year's Eve temple bells ring 108 times; many visit a shrine just after midnight for the year's first prayer.","Yılbaşı gecesi tapınak çanları 108 kez çalar; birçok kişi gece yarısından sonra yılın ilk duası için tapınağa gider.");
+
+// ---- ŞAMANİZM VE DOĞA İNANÇLARI ----
+E("imbolc","shaman","pagan","F:2-1","Imbolc","İmbolc","Celtic festival marking the first stirrings of spring, linked to the goddess Brigid, with candles and fresh milk.","Bahar'ın ilk kıpırtılarını anan, Brigid tanrıçasıyla ilişkili Kelt bayramı; mumlar ve taze süt.");
+E("nevruz_tengri","shaman","tengri,mongol,pagan","F:3-21","Nevruz / Ergenekon / Ostara","Nevruz / Ergenekon / Ostara","Spring equinox: Turkic peoples celebrate Nevruz and the Ergenekon legend of escape from the iron mountain; Neo-pagans mark Ostara. A time of renewal, fire and fertility.","Bahar ekinoksu: Türk halkları Nevruz'u ve demir dağdan çıkış efsanesi Ergenekon'u kutlar; Yeni-paganlar Ostara'yı anar. Yenilenme, ateş ve bereket zamanı.");
+E("beltane","shaman","pagan","F:5-1","Beltane","Beltane","Celtic fire festival at the start of summer, honouring fertility and life with bonfires and maypoles.","Yazın başlangıcında bereket ve yaşamı ateşler ve gelincik direğiyle anan Kelt ateş bayramı.");
+E("dano","shaman","muism","C:5-5","Dano (Surit-nal)","Dano (Surit-nal)","Korean spring-to-summer festival with shamanic rituals (gut), wrestling and washing hair in iris water for protection.","Şamanik ayinler (gut), güreş ve korunmak için süsen suyuyla saç yıkamanın yer aldığı Kore bahar-yaz bayramı.");
+E("summer_solstice","shaman","tengri,mongol,pagan,muism","F:6-21","Summer Solstice (Ysyakh / Litha)","Yaz Gündönümü (Ysyakh / Litha)","The longest day. Sakha (Yakut) people hold Ysyakh with kumis libations to the sun and sky; Neo-pagans celebrate Litha.","En uzun gün. Saha (Yakut) halkı güneşe ve göğe kımız sunarak Ysyakh'ı yapar; Yeni-paganlar Litha'yı kutlar.");
+E("naadam","shaman","mongol,tengri","F:7-11","Naadam","Naadam","Mongolia's national festival (11–13 July) of wrestling, archery and horse racing, rooted in shamanic offerings to the Eternal Blue Sky.","Moğolistan'ın güreş, okçuluk ve at yarışlı ulusal bayramı (11–13 Temmuz); kökleri Ebedi Mavi Gök'e sunulara dayanır.",3);
+E("lughnasadh","shaman","pagan","F:8-1","Lughnasadh","Lughnasadh","First harvest festival of the Celtic year, with games, bread baking and thanks to the god Lugh.","Kelt yılının ilk hasat bayramı; oyunlar, ekmek pişirme ve tanrı Lugh'a şükran.");
+E("mabon","shaman","pagan","F:9-22","Mabon (Autumn Equinox)","Mabon (Sonbahar Ekinoksu)","Equinox of balanced light and dark, a time of second harvest and gratitude.","Işık ile karanlığın dengede olduğu ekinoks; ikinci hasat ve şükran zamanı.");
+E("chuseok","shaman","muism","C:8-15","Chuseok","Chuseok","Korean harvest festival with ancestral rites (charye), songpyeon rice cakes and family gatherings.","Atalar ayini (çarye), songpyeon pirinç kekleri ve aile buluşmalarıyla Kore hasat bayramı.");
+E("samhain","shaman","pagan","F:10-31","Samhain","Samhain","Celtic new year when the veil between worlds is thin; ancestors are honoured and bonfires lit. Forerunner of Halloween.","Dünyalar arası perdenin inceldiği Kelt yılbaşı; atalar anılır, şenlik ateşleri yakılır. Cadılar Bayramı'nın öncülüdür.");
+E("winter_solstice","shaman","tengri,mongol,pagan,muism","F:12-21","Winter Solstice (Yule)","Kış Gündönümü (Yule)","Longest night and rebirth of the sun, honoured across Eurasian and nature traditions with fire, evergreen boughs and feasting.","En uzun gece ve güneşin yeniden doğuşu; Avrasya ve doğa gelenekleri ateş, her dem yeşil dallar ve şölenle anar.");
 const SEHIRLER = [
 ["Adana",37.00,35.32],["Adıyaman",37.76,38.28],["Afyonkarahisar",38.76,30.54],["Ağrı",39.72,43.05],["Aksaray",38.37,34.03],["Amasya",40.65,35.83],["Ankara",39.93,32.86],["Antalya",36.90,30.70],["Ardahan",41.11,42.70],["Artvin",41.18,41.82],["Aydın",37.85,27.85],["Balıkesir",39.65,27.89],["Bartın",41.64,32.34],["Batman",37.88,41.13],["Bayburt",40.26,40.23],["Bilecik",40.14,29.98],["Bingöl",38.89,40.50],["Bitlis",38.40,42.11],["Bolu",40.74,31.61],["Burdur",37.72,30.29],["Bursa",40.19,29.06],["Çanakkale",40.15,26.41],["Çankırı",40.60,33.62],["Çorum",40.55,34.95],["Denizli",37.78,29.09],["Diyarbakır",37.91,40.24],["Düzce",40.84,31.16],["Edirne",41.68,26.56],["Elazığ",38.68,39.22],["Erzincan",39.75,39.49],["Erzurum",39.90,41.27],["Eskişehir",39.78,30.52],["Gaziantep",37.07,37.38],["Giresun",40.91,38.39],["Gümüşhane",40.46,39.48],["Hakkari",37.58,43.74],["Hatay",36.20,36.16],["Iğdır",39.92,44.05],["Isparta",37.76,30.55],["İstanbul",41.01,28.98],["İzmir",38.42,27.14],["Kahramanmaraş",37.58,36.93],["Karabük",41.20,32.62],["Karaman",37.18,33.22],["Kars",40.60,43.10],["Kastamonu",41.38,33.78],["Kayseri",38.72,35.49],["Kırıkkale",39.85,33.52],["Kırklareli",41.74,27.23],["Kırşehir",39.15,34.16],["Kilis",36.72,37.12],["Kocaeli",40.77,29.92],["Konya",37.87,32.48],["Kütahya",39.42,29.98],["Malatya",38.36,38.31],["Manisa",38.61,27.43],["Mardin",37.31,40.74],["Mersin",36.81,34.64],["Muğla",37.22,28.36],["Muş",38.73,41.49],["Nevşehir",38.62,34.71],["Niğde",37.97,34.68],["Ordu",40.98,37.88],["Osmaniye",37.07,36.25],["Rize",41.02,40.52],["Sakarya",40.78,30.40],["Samsun",41.29,36.33],["Siirt",37.93,41.94],["Sinop",42.03,35.15],["Sivas",39.75,37.02],["Şanlıurfa",37.17,38.79],["Şırnak",37.52,42.46],["Tekirdağ",40.98,27.51],["Tokat",40.31,36.55],["Trabzon",41.00,39.72],["Tunceli",39.11,39.55],["Uşak",38.68,29.41],["Van",38.49,43.38],["Yalova",40.66,29.27],["Yozgat",39.82,34.81],["Zonguldak",41.45,31.79]
 ];
-
 // İlçe listesi: memleketim-tr-cities paketi (MIT lisansı)
 const ILCELER = {"Adana":"Aladağ|Ceyhan|Çukurova|Feke|İmamoğlu|Karaisalı|Karataş|Kozan|Pozantı|Saimbeyli|Sarıçam|Seyhan|Tufanbeyli|Yumurtalık|Yüreğir","Adıyaman":"Besni|Çelikhan|Gerger|Gölbaşı|Kahta|Merkez|Samsat|Sincik|Tut","Afyonkarahisar":"Başmakçı|Bayat|Bolvadin|Çay|Çobanlar|Dazkırı|Dinar|Emirdağ|Evciler|Hocalar|İhsaniye|İscehisar|Kızılören|Merkez|Sandıklı|Sinanpaşa|Sultandağı|Şuhut","Ağrı":"Diyadin|Doğubayazıt|Eleşkirt|Hamur|Merkez|Patnos|Taşlıçay|Tutak","Amasya":"Göynücek|Gümüşhacıköy|Hamamözü|Merkez|Merzifon|Suluova|Taşova","Ankara":"Akyurt|Altındağ|Ayaş|Bala|Beypazarı|Çamlıdere|Çankaya|Çubuk|Elmadağ|Etimesgut|Evren|Gölbaşı|Güdül|Haymana|Kahramankazan|Kalecik|Keçiören|Kızılcahamam|Mamak|Nallıhan|Polatlı|Pursaklar|Sincan|Şereflikoçhisar|Yenimahalle","Antalya":"Akseki|Aksu|Alanya|Demre|Döşemealtı|Elmalı|Finike|Gazipaşa|Gündoğmuş|İbradı|Kaş|Kemer|Kepez|Konyaaltı|Korkuteli|Kumluca|Manavgat|Muratpaşa|Serik","Artvin":"Ardanuç|Arhavi|Borçka|Hopa|Kemalpaşa|Merkez|Murgul|Şavşat|Yusufeli","Aydın":"Bozdoğan|Buharkent|Çine|Didim|Efeler|Germencik|İncirliova|Karacasu|Karpuzlu|Koçarlı|Köşk|Kuşadası|Kuyucak|Nazilli|Söke|Sultanhisar|Yenipazar","Balıkesir":"Altıeylül|Ayvalık|Balya|Bandırma|Bigadiç|Burhaniye|Dursunbey|Edremit|Erdek|Gömeç|Gönen|Havran|İvrindi|Karesi|Kepsut|Manyas|Marmara|Savaştepe|Sındırgı|Susurluk","Bilecik":"Bozüyük|Gölpazarı|İnhisar|Merkez|Osmaneli|Pazaryeri|Söğüt|Yenipazar","Bingöl":"Adaklı|Genç|Karlıova|Kiğı|Merkez|Solhan|Yayladere|Yedisu","Bitlis":"Adilcevaz|Ahlat|Güroymak|Hizan|Merkez|Mutki|Tatvan","Bolu":"Dörtdivan|Gerede|Göynük|Kıbrıscık|Mengen|Merkez|Mudurnu|Seben|Yeniçağa","Burdur":"Ağlasun|Altınyayla|Bucak|Çavdır|Çeltikçi|Gölhisar|Karamanlı|Kemer|Merkez|Tefenni|Yeşilova","Bursa":"Büyükorhan|Gemlik|Gürsu|Harmancık|İnegöl|İznik|Karacabey|Keles|Kestel|Mudanya|Mustafakemalpaşa|Nilüfer|Orhaneli|Orhangazi|Osmangazi|Yenişehir|Yıldırım","Çanakkale":"Ayvacık|Bayramiç|Biga|Bozcaada|Çan|Eceabat|Ezine|Gelibolu|Gökçeada|Lapseki|Merkez|Yenice","Çankırı":"Atkaracalar|Bayramören|Çerkeş|Eldivan|Ilgaz|Kızılırmak|Korgun|Kurşunlu|Merkez|Orta|Şabanözü|Yapraklı","Çorum":"Alaca|Bayat|Boğazkale|Dodurga|İskilip|Kargı|Laçin|Mecitözü|Merkez|Oğuzlar|Ortaköy|Osmancık|Sungurlu|Uğurludağ","Denizli":"Acıpayam|Babadağ|Baklan|Bekilli|Beyağaç|Bozkurt|Buldan|Çal|Çameli|Çardak|Çivril|Güney|Honaz|Kale|Merkezefendi|Pamukkale|Sarayköy|Serinhisar|Tavas","Diyarbakır":"Bağlar|Bismil|Çermik|Çınar|Çüngüş|Dicle|Eğil|Ergani|Hani|Hazro|Kayapınar|Kocaköy|Kulp|Lice|Silvan|Sur|Yenişehir","Edirne":"Enez|Havsa|İpsala|Keşan|Lalapaşa|Meriç|Merkez|Süloğlu|Uzunköprü","Elazığ":"Ağın|Alacakaya|Arıcak|Baskil|Karakoçan|Keban|Kovancılar|Maden|Merkez|Palu|Sivrice","Erzincan":"Çayırlı|İliç|Kemah|Kemaliye|Merkez|Otlukbeli|Refahiye|Tercan|Üzümlü","Erzurum":"Aşkale|Aziziye|Çat|Hınıs|Horasan|İspir|Karaçoban|Karayazı|Köprüköy|Narman|Oltu|Olur|Palandöken|Pasinler|Pazaryolu|Şenkaya|Tekman|Tortum|Uzundere|Yakutiye","Eskişehir":"Alpu|Beylikova|Çifteler|Günyüzü|Han|İnönü|Mahmudiye|Mihalgazi|Mihalıççık|Odunpazarı|Sarıcakaya|Seyitgazi|Sivrihisar|Tepebaşı","Gaziantep":"Araban|İslahiye|Karkamış|Nizip|Nurdağı|Oğuzeli|Şahinbey|Şehitkamil|Yavuzeli","Giresun":"Alucra|Bulancak|Çamoluk|Çanakçı|Dereli|Doğankent|Espiye|Eynesil|Görele|Güce|Keşap|Merkez|Piraziz|Şebinkarahisar|Tirebolu|Yağlıdere","Gümüşhane":"Kelkit|Köse|Kürtün|Merkez|Şiran|Torul","Hakkari":"Çukurca|Derecik|Merkez|Şemdinli|Yüksekova","Hatay":"Altınözü|Antakya|Arsuz|Belen|Defne|Dörtyol|Erzin|Hassa|İskenderun|Kırıkhan|Kumlu|Payas|Reyhanlı|Samandağ|Yayladağı","Isparta":"Aksu|Atabey|Eğirdir|Gelendost|Gönen|Keçiborlu|Merkez|Senirkent|Sütçüler|Şarkikaraağaç|Uluborlu|Yalvaç|Yenişarbademli","Mersin":"Akdeniz|Anamur|Aydıncık|Bozyazı|Çamlıyayla|Erdemli|Gülnar|Mezitli|Mut|Silifke|Tarsus|Toroslar|Yenişehir","İstanbul":"Adalar|Arnavutköy|Ataşehir|Avcılar|Bağcılar|Bahçelievler|Bakırköy|Başakşehir|Bayrampaşa|Beşiktaş|Beykoz|Beylikdüzü|Beyoğlu|Büyükçekmece|Çatalca|Çekmeköy|Esenler|Esenyurt|Eyüpsultan|Fatih|Gaziosmanpaşa|Güngören|Kadıköy|Kağıthane|Kartal|Küçükçekmece|Maltepe|Pendik|Sancaktepe|Sarıyer|Silivri|Sultanbeyli|Sultangazi|Şile|Şişli|Tuzla|Ümraniye|Üsküdar|Zeytinburnu","İzmir":"Aliağa|Balçova|Bayındır|Bayraklı|Bergama|Beydağ|Bornova|Buca|Çeşme|Çiğli|Dikili|Foça|Gaziemir|Güzelbahçe|Karabağlar|Karaburun|Karşıyaka|Kemalpaşa|Kınık|Kiraz|Konak|Menderes|Menemen|Narlıdere|Ödemiş|Seferihisar|Selçuk|Tire|Torbalı|Urla","Kars":"Akyaka|Arpaçay|Digor|Kağızman|Merkez|Sarıkamış|Selim|Susuz","Kastamonu":"Abana|Ağlı|Araç|Azdavay|Bozkurt|Cide|Çatalzeytin|Daday|Devrekani|Doğanyurt|Hanönü|İhsangazi|İnebolu|Küre|Merkez|Pınarbaşı|Seydiler|Şenpazar|Taşköprü|Tosya","Kayseri":"Akkışla|Bünyan|Develi|Felahiye|Hacılar|İncesu|Kocasinan|Melikgazi|Özvatan|Pınarbaşı|Sarıoğlan|Sarız|Talas|Tomarza|Yahyalı|Yeşilhisar","Kırklareli":"Babaeski|Demirköy|Kofçaz|Lüleburgaz|Merkez|Pehlivanköy|Pınarhisar|Vize","Kırşehir":"Akçakent|Akpınar|Boztepe|Çiçekdağı|Kaman|Merkez|Mucur","Kocaeli":"Başiskele|Çayırova|Darıca|Derince|Dilovası|Gebze|Gölcük|İzmit|Kandıra|Karamürsel|Kartepe|Körfez","Konya":"Ahırlı|Akören|Akşehir|Altınekin|Beyşehir|Bozkır|Cihanbeyli|Çeltik|Çumra|Derbent|Derebucak|Doğanhisar|Emirgazi|Ereğli|Güneysınır|Hadim|Halkapınar|Hüyük|Ilgın|Kadınhanı|Karapınar|Karatay|Kulu|Meram|Sarayönü|Selçuklu|Seydişehir|Taşkent|Tuzlukçu|Yalıhüyük|Yunak","Kütahya":"Altıntaş|Aslanapa|Çavdarhisar|Domaniç|Dumlupınar|Emet|Gediz|Hisarcık|Merkez|Pazarlar|Şaphane|Simav|Tavşanlı","Malatya":"Akçadağ|Arapgir|Arguvan|Battalgazi|Darende|Doğanşehir|Doğanyol|Hekimhan|Kale|Kuluncak|Pütürge|Yazıhan|Yeşilyurt","Manisa":"Ahmetli|Akhisar|Alaşehir|Demirci|Gölmarmara|Gördes|Kırkağaç|Köprübaşı|Kula|Salihli|Sarıgöl|Saruhanlı|Selendi|Soma|Şehzadeler|Turgutlu|Yunusemre","Kahramanmaraş":"Afşin|Andırın|Çağlayancerit|Dulkadiroğlu|Ekinözü|Elbistan|Göksun|Nurhak|Onikişubat|Pazarcık|Türkoğlu","Mardin":"Artuklu|Dargeçit|Derik|Kızıltepe|Mazıdağı|Midyat|Nusaybin|Ömerli|Savur|Yeşilli","Muğla":"Bodrum|Dalaman|Datça|Fethiye|Kavaklıdere|Köyceğiz|Marmaris|Menteşe|Milas|Ortaca|Seydikemer|Ula|Yatağan","Muş":"Bulanık|Hasköy|Korkut|Malazgirt|Merkez|Varto","Nevşehir":"Acıgöl|Avanos|Derinkuyu|Gülşehir|Hacıbektaş|Kozaklı|Merkez|Ürgüp","Niğde":"Altunhisar|Bor|Çamardı|Çiftlik|Merkez|Ulukışla","Ordu":"Akkuş|Altınordu|Aybastı|Çamaş|Çatalpınar|Çaybaşı|Fatsa|Gölköy|Gülyalı|Gürgentepe|İkizce|Kabadüz|Kabataş|Korgan|Kumru|Mesudiye|Perşembe|Ulubey|Ünye","Rize":"Ardeşen|Çamlıhemşin|Çayeli|Derepazarı|Fındıklı|Güneysu|Hemşin|İkizdere|İyidere|Kalkandere|Merkez|Pazar","Sakarya":"Adapazarı|Akyazı|Arifiye|Erenler|Ferizli|Geyve|Hendek|Karapürçek|Karasu|Kaynarca|Kocaali|Pamukova|Sapanca|Serdivan|Söğütlü|Taraklı","Samsun":"19 Mayıs|Alaçam|Asarcık|Atakum|Ayvacık|Bafra|Canik|Çarşamba|Havza|İlkadım|Kavak|Ladik|Salıpazarı|Tekkeköy|Terme|Vezirköprü|Yakakent","Siirt":"Baykan|Eruh|Kurtalan|Merkez|Pervari|Şirvan|Tillo","Sinop":"Ayancık|Boyabat|Dikmen|Durağan|Erfelek|Gerze|Merkez|Saraydüzü|Türkeli","Sivas":"Akıncılar|Altınyayla|Divriği|Doğanşar|Gemerek|Gölova|Gürün|Hafik|İmranlı|Kangal|Koyulhisar|Merkez|Suşehri|Şarkışla|Ulaş|Yıldızeli|Zara","Tekirdağ":"Çerkezköy|Çorlu|Ergene|Hayrabolu|Kapaklı|Malkara|Marmaraereğlisi|Muratlı|Saray|Süleymanpaşa|Şarköy","Tokat":"Almus|Artova|Başçiftlik|Erbaa|Merkez|Niksar|Pazar|Reşadiye|Sulusaray|Turhal|Yeşilyurt|Zile","Trabzon":"Akçaabat|Araklı|Arsin|Beşikdüzü|Çarşıbaşı|Çaykara|Dernekpazarı|Düzköy|Hayrat|Köprübaşı|Maçka|Of|Ortahisar|Sürmene|Şalpazarı|Tonya|Vakfıkebir|Yomra","Tunceli":"Çemişgezek|Hozat|Mazgirt|Merkez|Nazımiye|Ovacık|Pertek|Pülümür","Şanlıurfa":"Akçakale|Birecik|Bozova|Ceylanpınar|Eyyübiye|Halfeti|Haliliye|Harran|Hilvan|Karaköprü|Siverek|Suruç|Viranşehir","Uşak":"Banaz|Eşme|Karahallı|Merkez|Sivaslı|Ulubey","Van":"Bahçesaray|Başkale|Çaldıran|Çatak|Edremit|Erciş|Gevaş|Gürpınar|İpekyolu|Muradiye|Özalp|Saray|Tuşba","Yozgat":"Akdağmadeni|Aydıncık|Boğazlıyan|Çandır|Çayıralan|Çekerek|Kadışehri|Merkez|Saraykent|Sarıkaya|Sorgun|Şefaatli|Yenifakılı|Yerköy","Zonguldak":"Alaplı|Çaycuma|Devrek|Ereğli|Gökçebey|Kilimli|Kozlu|Merkez","Aksaray":"Ağaçören|Eskil|Gülağaç|Güzelyurt|Merkez|Ortaköy|Sarıyahşi|Sultanhanı","Bayburt":"Aydıntepe|Demirözü|Merkez","Karaman":"Ayrancı|Başyayla|Ermenek|Kazımkarabekir|Merkez|Sarıveliler","Kırıkkale":"Bahşılı|Balışeyh|Çelebi|Delice|Karakeçili|Keskin|Merkez|Sulakyurt|Yahşihan","Batman":"Beşiri|Gercüş|Hasankeyf|Kozluk|Merkez|Sason","Şırnak":"Beytüşşebap|Cizre|Güçlükonak|İdil|Merkez|Silopi|Uludere","Bartın":"Amasra|Kurucaşile|Merkez|Ulus","Ardahan":"Çıldır|Damal|Göle|Hanak|Merkez|Posof","Iğdır":"Aralık|Karakoyunlu|Merkez|Tuzluca","Yalova":"Altınova|Armutlu|Çınarcık|Çiftlikköy|Merkez|Termal","Karabük":"Eflani|Eskipazar|Merkez|Ovacık|Safranbolu|Yenice","Kilis":"Elbeyli|Merkez|Musabeyli|Polateli","Osmaniye":"Bahçe|Düziçi|Hasanbeyli|Kadirli|Merkez|Sumbas|Toprakkale","Düzce":"Akçakoca|Cumayeri|Çilimli|Gölyaka|Gümüşova|Kaynaşlı|Merkez|Yığılca"};
 
+// ===== UYGULAMA =====
 const $ = id => document.getElementById(id);
-const iki = n => String(n).padStart(2, "0");
-
-// Tarayıcı depolaması kapalıysa sayfa yine de çalışsın
 const depo = {
   oku(k){ try { return localStorage.getItem(k); } catch { return null; } },
   yaz(k, v){ try { localStorage.setItem(k, v); return true; } catch { return false; } }
 };
 
-let konum;
-let saatDilimi = "Europe/Istanbul";
-let vakitVerisi = null;   // {gun, bugun, yarin}
-let istekNo = 0;          // eski isteklerin yeni şehrin üstüne yazmasını engeller
+// ---------- DİL ----------
+let dil = "tr";
+const CEVD = {}, HAVAD = {}, GUN6D = {}, IDX = {};
+for (const k in CEV) CEVD[k] = CEV[k].split("|");
+for (const k in HAVA) HAVAD[k] = HAVA[k].split("|");
+for (const k in GUNES6) GUN6D[k] = GUNES6[k].split("|");
+ANAHTAR.forEach((k, i) => IDX[k] = i);
+const t = k => (CEVD[dil] || CEVD.en)[IDX[k]] || CEVD.en[IDX[k]];
+const KOD = () => dil === "zh" ? "zh-CN" : dil;
+const LOC = () => KOD() + "-u-nu-latn";
+const dinAdi = d => (DIN_AD[d] || DIN_AD.none)[dil] || DIN_AD[d].en;
 
-// ---------- GÜN VE ZAMAN ----------
+// ---------- PROFİL (yalnızca bellekte; veritabanı yok) ----------
+let profil = null;   // {ad, soyad, yas, din, mezhep}
+const dinKodu = () => profil && profil.din && profil.din !== "none" ? profil.din : "none";
+const mezhepGrubu = () => { const m = profil && (MEZHEPLER[profil.din] || []).find(x => x[0] === profil.mezhep); return m ? m[1] : null; };
+const mezhepAdi = m => dil === "tr" ? m[2] : m[3];
+
+// ---------- ZAMAN ----------
+let konum, saatDilimi = "Europe/Istanbul", vakit = null, istekNo = 0;
+
 function simdi(){
   const p = {};
   new Intl.DateTimeFormat("en-GB", {timeZone: saatDilimi, year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"})
@@ -161,150 +698,174 @@ function simdi(){
   return { gun: `${p.year}-${p.month}-${p.day}`, saniye: p.hour*3600 + p.minute*60 + +p.second, saat: `${p.hour}:${p.minute}:${p.second}` };
 }
 
+const ALT_TAKVIM = {islam:"islamic-umalqura", judaism:"hebrew", buddhism:"buddhist", hindu:"indian", eastasian:"chinese"};
+function altTarihYaz(){
+  const ta = ALT_TAKVIM[dinKodu()];
+  if (!ta){ $("hicri").textContent = ""; return; }
+  try {
+    const kayma = dinKodu() === "islam" ? +$("hicriKayma").value : 0;
+    $("hicri").textContent = new Intl.DateTimeFormat(`${KOD()}-u-ca-${ta}-nu-latn`, {timeZone: saatDilimi, day:"numeric", month:"long", year:"numeric"}).format(Date.now() + kayma * 864e5);
+  } catch { $("hicri").textContent = ""; }
+}
+
 function saatiGuncelle(){
   const s = simdi();
   $("saat").textContent = s.saat;
-  $("tarih").textContent = new Date().toLocaleDateString("tr-TR", {timeZone: saatDilimi, weekday:"long", day:"numeric", month:"long", year:"numeric"});
-  if (vakitVerisi){
-    if (vakitVerisi.gun !== s.gun) { vakitVerisi = null; yukle(); }  // gece yarısı yenile
+  $("tarih").textContent = new Date().toLocaleDateString(LOC(), {timeZone: saatDilimi, weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  if (vakit){
+    if (vakit.gun !== s.gun){ vakit = null; yukle(); altTarihYaz(); takvimiCiz(); }
     else { geriSayimiGuncelle(s); ezanKontrol(s); }
   }
 }
 
-// ---------- EZAN VAKİTLERİ ----------
-const VAKITLER = [["Fajr","İmsak"],["Sunrise","Güneş"],["Dhuhr","Öğle"],["Asr","İkindi"],["Maghrib","Akşam"],["Isha","Yatsı"]];
-const HICRI_AYLAR = ["Muharrem","Safer","Rebiülevvel","Rebiülahir","Cemaziyelevvel","Cemaziyelahir","Recep","Şaban","Ramazan","Şevval","Zilkade","Zilhicce"];
+// ---------- VAKİTLER ----------
+const saniyeye = tm => { const [s, d] = tm.slice(0, 5).split(":").map(Number); return s*3600 + d*60; };
+const sinir = x => Math.max(0, Math.min(86399, Math.round(x)));
+const hhmm = sn => `${iki(Math.floor(sn/3600))}:${iki(Math.floor(sn%3600/60))}`;
 
-async function vakitGetir(gun){
-  const [y,a,g] = gun.split("-");
-  const r = await fetch(`https://api.aladhan.com/v1/timings/${g}-${a}-${y}?latitude=${konum.enlem}&longitude=${konum.boylam}&method=13`);
-  if (!r.ok) throw new Error(r.status);
-  return (await r.json()).data;
+function turet(mod, R, S){
+  const N = (R + S) / 2, D = S - R, gece = 86400 - D;
+  const l = mod === "christian" ? [R, R + D/4, N, R + D*3/4, S, S + gece/4]
+    : mod === "hindu" ? [R - 5760, R, N, N + D/4, S, S + 2880]
+    : mod === "judaism" ? [R - 4320, R, N, N + 1800, S, S + 3000]
+    : [R - 2700, R, N, N + D/4, S, S + 5400];
+  return l.map(sinir);
 }
 
-function yarinki(gun){
-  const d = new Date(gun + "T12:00:00Z");
-  d.setUTCDate(d.getUTCDate() + 1);
-  return d.toISOString().slice(0,10);
+function etiketler(mod){
+  if (mod === "islam") return dil === "tr" ? ["İmsak","Güneş","Öğle","İkindi","Akşam","Yatsı"]
+    : (dil === "ar" || dil === "ur") ? ["الفجر","الشروق","الظهر","العصر","المغرب","العشاء"]
+    : ["Fajr", t("sunrise"), "Dhuhr", "Asr", "Maghrib", "Isha"];
+  if (mod === "christian") return ["Lauds","Terce","Sext","None","Vespers","Compline"];
+  if (mod === "hindu") return ["Brahma Muhurta","Sūryodaya","Madhyāhna","Aparāhna","Sandhyā","Pradoṣa"];
+  if (mod === "judaism") return ["Alot HaShachar","Netz HaChama","Chatzot","Mincha Gedola","Shkiah","Tzeit HaKochavim"];
+  return GUN6D[dil] || GUN6D.en;
 }
+
+async function json(url){ const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.json(); }
+const konumQ = () => `latitude=${konum.enlem}&longitude=${konum.boylam}`;
 
 async function vakitleriYukle(no){
+  const mod = dinKodu();
   try {
-    let gun = simdi().gun;
-    let bugun = await vakitGetir(gun);
-    if (no !== istekNo) return;
-    saatDilimi = bugun.meta.timezone;
-    if (simdi().gun !== gun){ gun = simdi().gun; bugun = await vakitGetir(gun); }
-    const yarin = await vakitGetir(yarinki(gun));
-    if (no !== istekNo) return;
-    vakitVerisi = {gun, bugun: bugun.timings, yarin: yarin.timings};
-    const h = bugun.date.hijri;
-    $("hicri").textContent = `Hicri: ${+h.day} ${HICRI_AYLAR[h.month.number-1]} ${h.year}`;
+    let gun = simdi().gun, sn, yarinIlk;
+    if (mod === "islam"){
+      const al = g => { const [y,a,d] = g.split("-"); return json(`https://api.aladhan.com/v1/timings/${d}-${a}-${y}?${konumQ()}&method=13`); };
+      const yarinki = g => { const d = new Date(g + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0,10); };
+      let bugun = (await al(gun)).data;
+      if (no !== istekNo) return;
+      saatDilimi = bugun.meta.timezone;
+      if (simdi().gun !== gun){ gun = simdi().gun; bugun = (await al(gun)).data; }
+      const yarin = (await al(yarinki(gun))).data;
+      if (no !== istekNo) return;
+      sn = ["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"].map(k => saniyeye(bugun.timings[k]));
+      yarinIlk = saniyeye(yarin.timings.Fajr);
+    } else {
+      const v = await json(`https://api.open-meteo.com/v1/forecast?${konumQ()}&daily=sunrise,sunset&timezone=auto&forecast_days=3`);
+      if (no !== istekNo) return;
+      saatDilimi = v.timezone || saatDilimi;
+      gun = simdi().gun;
+      let i = v.daily.time.indexOf(gun); if (i < 0) i = 0;
+      const g = x => saniyeye(x.slice(11, 16)), d = v.daily;
+      sn = turet(mod, g(d.sunrise[i]), g(d.sunset[i]));
+      yarinIlk = turet(mod, g(d.sunrise[i + 1] || d.sunrise[i]), g(d.sunset[i + 1] || d.sunset[i]))[0];
+      if (mod === "judaism"){
+        try {
+          const z = (await json(`https://www.hebcal.com/zmanim?cfg=json&${konumQ()}&tzid=${encodeURIComponent(saatDilimi)}&date=${gun}`)).times;
+          ["alotHaShachar","sunrise","chatzot","minchaGedola","sunset","tzeit85deg"].forEach((k, j) => { if (z && z[k]) sn[j] = saniyeye(z[k].slice(11, 16)); });
+        } catch {}
+        if (no !== istekNo) return;
+      }
+    }
+    vakit = {gun, mod, sn, yarinIlk};
+    altTarihYaz();
     geriSayimiGuncelle(simdi());
   } catch {
-    if (no === istekNo) $("geriSayim").textContent = "Vakitler alınamadı. İnternet bağlantınızı kontrol edip sayfayı yenileyin.";
+    if (no === istekNo) $("geriSayim").textContent = t("bilgiHatasi");
   }
 }
 
 const GOKYUZU = [["#2a2455","#6d5a8e"],["#2f6690","#b9785a"],["#14538a","#2384a8"],["#155a73","#8a7a45"],["#5b2a4e","#b55a3c"],["#0d1730","#2c4270"]];
-
-function cizelgeCiz(liste, aktif, saniye){
-  const yuzde = sn => (sn / 864) + "%";
-  const isaretler = liste.map(v => { const i = document.createElement("i"); i.style.left = yuzde(v.sn); return i; });
-  const nokta = document.createElement("b");
-  nokta.style.left = yuzde(saniye);
-  $("cizelge").replaceChildren(...isaretler, nokta);
-  $("gok").style.setProperty("--gok1", GOKYUZU[aktif][0]);
-  $("gok").style.setProperty("--gok2", GOKYUZU[aktif][1]);
-}
-
-const saniyeye = t => { const [s,d] = t.split(":").map(Number); return s*3600 + d*60; };
+let sonCizim = "";
 
 function geriSayimiGuncelle(s){
-  const liste = VAKITLER.map(([k,ad]) => ({ad, saat: vakitVerisi.bugun[k].slice(0,5), sn: saniyeye(vakitVerisi.bugun[k])}));
-  let sira = liste.findIndex(v => v.sn > s.saniye);
-  let sonraki = liste[sira], kalan;
-  if (sira === -1){   // yatsıdan sonra: yarının imsağı
-    sonraki = {ad:"İmsak"};
-    kalan = 86400 - s.saniye + saniyeye(vakitVerisi.yarin.Fajr);
-    sira = 0;
-  } else kalan = sonraki.sn - s.saniye;
+  if (!vakit) return;
+  const ad = etiketler(vakit.mod);
+  let sira = vakit.sn.findIndex(x => x > s.saniye), kalan, sonrakiAd;
+  if (sira === -1){ kalan = 86400 - s.saniye + vakit.yarinIlk; sonrakiAd = ad[0]; sira = 0; }
+  else { kalan = vakit.sn[sira] - s.saniye; sonrakiAd = ad[sira]; }
+  const aktif = (sira + 5) % 6;
 
-  const aktif = (sira + 5) % 6;   // içinde bulunulan vakit
-  $("vakitler").replaceChildren(...liste.map((v,i) => {
-    const li = document.createElement("li");
-    if (i === aktif) li.className = "aktif";
-    const a = document.createElement("span"), b = document.createElement("strong");
-    a.textContent = v.ad; b.textContent = v.saat;
-    li.append(a,b);
-    return li;
-  }));
-  cizelgeCiz(liste, aktif, s.saniye);
+  const imza = [vakit.mod, dil, vakit.gun, aktif].join("|");
+  if (imza !== sonCizim){
+    sonCizim = imza;
+    $("vakitler").replaceChildren(...vakit.sn.map((x, i) => {
+      const li = document.createElement("li");
+      if (i === aktif) li.className = "aktif";
+      const a = document.createElement("span"), b = document.createElement("strong");
+      a.textContent = ad[i]; b.textContent = hhmm(x);
+      li.append(a, b);
+      return li;
+    }));
+    $("cizelge").replaceChildren(...vakit.sn.map(x => { const i = document.createElement("i"); i.style.left = (x / 864) + "%"; return i; }));
+    $("gok").style.setProperty("--gok1", GOKYUZU[aktif][0]);
+    $("gok").style.setProperty("--gok2", GOKYUZU[aktif][1]);
+  }
+  let nokta = $("cizelge").querySelector("b");
+  if (!nokta){ nokta = document.createElement("b"); $("cizelge").append(nokta); }
+  nokta.style.left = (s.saniye / 864) + "%";
   const buyuk = document.createElement("strong");
   buyuk.textContent = `${iki(Math.floor(kalan/3600))}:${iki(Math.floor(kalan%3600/60))}:${iki(kalan%60)}`;
-  $("geriSayim").replaceChildren(`${sonraki.ad} vaktine kalan süre`, buyuk);
+  $("geriSayim").replaceChildren(dil === "tr" ? `${sonrakiAd} ${t("vaktineKalan")}` : `${sonrakiAd} · ${t("vaktineKalan")}`, buyuk);
 }
 
-// ---------- EZAN SESİ ----------
+// ---------- EZAN SESİ (yalnızca İslam profili) ----------
 let sesAcik = false, sonEzan = "";
-
 function ezanCal(){
   $("ezan").currentTime = 0;
-  $("ezan").play().catch(() => $("sesMesaj").textContent = "Ses çalınamadı. ezan.mp3 dosyasının index.html ile aynı klasörde olduğunu kontrol edin.");
+  $("ezan").play().catch(() => $("sesMesaj").textContent = "⚠ ezan.mp3");
 }
-
 function ezanKontrol(s){
-  if (!sesAcik) return;
-  for (const [k,ad] of VAKITLER){
-    if (k === "Sunrise") continue;   // güneş vaktinde ezan okunmaz
-    const fark = s.saniye - saniyeye(vakitVerisi.bugun[k]);
-    const anahtar = s.gun + k;
-    if (fark >= 0 && fark < 60 && sonEzan !== anahtar){
-      sonEzan = anahtar;
-      $("sesMesaj").textContent = ad + " vakti girdi.";
-      ezanCal();
-    }
-  }
+  if (!sesAcik || vakit.mod !== "islam") return;
+  const ad = etiketler("islam");
+  vakit.sn.forEach((x, i) => {
+    if (i === 1) return;   // güneş vaktinde ezan okunmaz
+    const fark = s.saniye - x, anahtar = s.gun + i;
+    if (fark >= 0 && fark < 60 && sonEzan !== anahtar){ sonEzan = anahtar; $("sesMesaj").textContent = ad[i]; ezanCal(); }
+  });
 }
-
 $("ses").onclick = () => {
   sesAcik = !sesAcik;
-  $("ses").textContent = sesAcik ? "Ezan sesini kapat" : "Ezan sesini aç";
-  $("sesMesaj").textContent = sesAcik ? "Ses açık (şu an deneme için çalıyor). Sayfayı açık tutun." : "Ses kapalı.";
+  $("ses").textContent = t("ses") + (sesAcik ? " ✓" : "");
+  $("sesMesaj").textContent = "";
   if (sesAcik) ezanCal(); else $("ezan").pause();
 };
 $("durdur").onclick = () => $("ezan").pause();
 
 // ---------- HAVA DURUMU ----------
-function havaKodu(k){
-  if (k === 0) return ["☀️","Açık"];
-  if (k <= 2) return ["🌤️","Parçalı bulutlu"];
-  if (k === 3) return ["☁️","Kapalı"];
-  if (k <= 48) return ["🌫️","Sisli"];
-  if (k <= 57) return ["🌦️","Çisenti"];
-  if (k <= 67) return ["🌧️","Yağmurlu"];
-  if (k <= 77) return ["🌨️","Kar yağışlı"];
-  if (k <= 82) return ["🌧️","Sağanak"];
-  if (k <= 86) return ["🌨️","Kar sağanağı"];
-  return ["⛈️","Gök gürültülü fırtına"];
-}
+const HAVA_IKON = ["☀️","🌤️","☁️","🌫️","🌦️","🌧️","🌨️","🌧️","🌨️","⛈️"];
+function havaIdx(k){ return k === 0 ? 0 : k <= 2 ? 1 : k === 3 ? 2 : k <= 48 ? 3 : k <= 57 ? 4 : k <= 67 ? 5 : k <= 77 ? 6 : k <= 82 ? 7 : k <= 86 ? 8 : 9; }
+const havaAd = k => (HAVAD[dil] || HAVAD.en)[havaIdx(k)];
+let sonHava = null;
 
 async function havaYukle(no){
   try {
-    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${konum.enlem}&longitude=${konum.boylam}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`);
-    if (!r.ok) throw new Error(r.status);
-    const v = await r.json();
+    const v = await json(`https://api.open-meteo.com/v1/forecast?${konumQ()}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`);
     if (no !== istekNo) return;
-    const c = v.current, [ikon, ad] = havaKodu(c.weather_code);
-    $("hava").innerHTML = `<div class="simdi"><div class="ikon">${ikon}</div><div><div class="derece">${Math.round(c.temperature_2m)}°C</div><div>${ad}</div></div></div>
-      <p class="soluk">Hissedilen ${Math.round(c.apparent_temperature)}°C · Nem %${Math.round(c.relative_humidity_2m)} · Rüzgâr ${Math.round(c.wind_speed_10m)} km/sa</p>`;
-    $("gunler").innerHTML = v.daily.time.map((t,i) => {
-      const gunAdi = new Date(t + "T12:00:00").toLocaleDateString("tr-TR", {weekday:"long"});
-      return `<div>${gunAdi}<span title="${havaKodu(v.daily.weather_code[i])[1]}">${havaKodu(v.daily.weather_code[i])[0]}</span><strong>${Math.round(v.daily.temperature_2m_max[i])}° / ${Math.round(v.daily.temperature_2m_min[i])}°</strong></div>`;
-    }).join("");
+    sonHava = v; havaCiz();
   } catch {
-    if (no === istekNo) $("hava").textContent = "Hava durumu alınamadı.";
+    if (no === istekNo) $("hava").textContent = t("bilgiHatasi");
   }
+}
+function havaCiz(){
+  const v = sonHava; if (!v) return;
+  const c = v.current;
+  $("hava").innerHTML = `<div class="simdi"><div class="ikon">${HAVA_IKON[havaIdx(c.weather_code)]}</div><div><div class="derece">${Math.round(c.temperature_2m)}°C</div><div>${havaAd(c.weather_code)}</div></div></div>
+    <p class="soluk">${t("hissedilen")} ${Math.round(c.apparent_temperature)}°C · ${t("nem")} %${Math.round(c.relative_humidity_2m)} · ${t("ruzgar")} ${Math.round(c.wind_speed_10m)} km/h</p>`;
+  $("gunler").innerHTML = v.daily.time.map((d, i) => {
+    const gunAdi = new Date(d + "T12:00:00Z").toLocaleDateString(LOC(), {weekday:"long", timeZone:"UTC"});
+    return `<div>${gunAdi}<span title="${havaAd(v.daily.weather_code[i])}">${HAVA_IKON[havaIdx(v.daily.weather_code[i])]}</span><strong>${Math.round(v.daily.temperature_2m_max[i])}° / ${Math.round(v.daily.temperature_2m_min[i])}°</strong></div>`;
+  }).join("");
 }
 
 // ---------- ŞEHİR VE KONUM ----------
@@ -313,25 +874,17 @@ function yukle(){
   vakitleriYukle(no);
   havaYukle(no);
 }
-
 function konumDegistir(yeni){
-  konum = yeni;
-  vakitVerisi = null;
-  $("geriSayim").textContent = $("hava").textContent = "Yükleniyor...";
-  $("vakitler").replaceChildren();
-  $("cizelge").replaceChildren();
-  $("gunler").replaceChildren();
-  $("hicri").textContent = "";
+  konum = yeni; vakit = null; sonCizim = "";
+  $("geriSayim").textContent = $("hava").textContent = t("yukleniyor");
+  $("vakitler").replaceChildren(); $("cizelge").replaceChildren(); $("gunler").replaceChildren(); $("hicri").textContent = "";
   yukle();
 }
-
 const ilKaydi = ad => SEHIRLER.find(x => x[0] === ad) || SEHIRLER.find(x => x[0] === "İstanbul");
-
+const merkezAdi = () => dil === "tr" ? "İl merkezi" : "—";
 function ilceleriDoldur(il){
-  $("ilce").replaceChildren(new Option("İl merkezi", ""), ...ILCELER[il].split("|").filter(x => x !== "Merkez").map(x => new Option(x, x)));
+  $("ilce").replaceChildren(new Option(merkezAdi(), ""), ...ILCELER[il].split("|").filter(x => x !== "Merkez").map(x => new Option(x, x)));
 }
-
-// İlçenin koordinatı bir kez aranır, sonra tarayıcıda saklanır
 async function ilceKonumu(il, ilce){
   const anahtar = `vm_k_${il}_${ilce}`;
   try { const k = JSON.parse(depo.oku(anahtar)); if (k) return k; } catch {}
@@ -343,136 +896,306 @@ async function ilceKonumu(il, ilce){
   depo.yaz(anahtar, JSON.stringify(k));
   return k;
 }
-
+let yerAdi = "", seciliIl = "İstanbul", seciliIlce = "";
 async function yerSec(ilAdi, ilce){
   const [il, enlem, boylam] = ilKaydi(ilAdi);
   if ($("il").value !== il || !$("ilce").options.length){ $("il").value = il; ilceleriDoldur(il); }
   $("ilce").value = ilce;
   if ($("ilce").selectedIndex < 0){ $("ilce").selectedIndex = 0; ilce = ""; }
-  depo.yaz("vm_sehir", il);
-  depo.yaz("vm_ilce", ilce);
+  seciliIl = il; seciliIlce = ilce;
+  depo.yaz("vm_sehir", il); depo.yaz("vm_ilce", ilce);
   $("konumMesaj").textContent = "";
-  const no = ++istekNo;   // bekleyen eski istekleri geçersiz kıl
-  vakitVerisi = null;
+  const no = ++istekNo;
+  vakit = null;
   let hedef = {enlem, boylam}, ad = il;
   if (ilce){
-    $("geriSayim").textContent = "Yükleniyor...";
+    $("geriSayim").textContent = t("yukleniyor");
     try { hedef = await ilceKonumu(il, ilce); ad = `${ilce}, ${il}`; }
-    catch { if (no === istekNo) $("konumMesaj").textContent = `${ilce} ilçesinin konumu bulunamadı, ${il} il merkezi gösteriliyor.`; }
+    catch { if (no === istekNo) $("konumMesaj").textContent = `${ilce}: ${t("bilgiHatasi")}`; }
   }
   if (no !== istekNo) return;
+  yerAdi = ad;
   $("yer").textContent = ad;
   konumDegistir(hedef);
 }
-
 SEHIRLER.forEach(([ad]) => $("il").add(new Option(ad, ad)));
 $("il").onchange = e => yerSec(e.target.value, "");
 $("ilce").onchange = e => yerSec($("il").value, e.target.value);
 $("konum").onclick = () => {
-  if (!navigator.geolocation){ $("konumMesaj").textContent = "Tarayıcınız konum özelliğini desteklemiyor."; return; }
-  $("konumMesaj").textContent = "Konum alınıyor...";
+  if (!navigator.geolocation){ $("konumMesaj").textContent = t("bilgiHatasi"); return; }
+  $("konumMesaj").textContent = t("yukleniyor");
   navigator.geolocation.getCurrentPosition(
     p => {
-      $("konumMesaj").textContent = "Bulunduğunuz konum kullanılıyor.";
-      $("il").selectedIndex = -1;
-      $("ilce").replaceChildren();
-      $("yer").textContent = "Bulunduğunuz konum";
+      $("konumMesaj").textContent = "📍";
+      $("il").selectedIndex = -1; $("ilce").replaceChildren();
+      $("yer").textContent = "📍";
       konumDegistir({enlem: p.coords.latitude.toFixed(4), boylam: p.coords.longitude.toFixed(4)});
     },
-    () => $("konumMesaj").textContent = "Konum alınamadı. Listeden şehir seçebilirsiniz.",
+    () => $("konumMesaj").textContent = t("bilgiHatasi"),
     {timeout: 10000}
   );
 };
 
-// ---------- NOTLAR (Python uygulamasındaki mantık) ----------
-let notlar = {};
-try { notlar = JSON.parse(depo.oku("vm_notlar")) || {}; } catch {}
+// ---------- ULUSLARARASI DİNİ TAKVİM ----------
+const TK_DINLER = Object.keys(DIN_AD).filter(d => d !== "none");
+const PAZAR_ILK = ["en","hi","ja","ko","pt","zh"];
+let gorunen, secili, filtre = new Set(TK_DINLER);
+const onbellek = {};
+const kayma = () => +$("hicriKayma").value;
+const yilOlay = y => onbellek[y + "|" + kayma()] ||= yilOlaylari(y, OLAYLAR, kayma());
+const olayAdi = o => dil === "tr" ? o.ad.tr : o.ad.en;
+const bugunIso = () => simdi().gun;
+const fmtTarih = (iso, uzun) => new Intl.DateTimeFormat(LOC(), {timeZone:"UTC", weekday: uzun ? "long" : undefined, day:"numeric", month:"long", year:"numeric"}).format(Date.parse(iso + "T00:00:00Z"));
 
-const trTarih = t => t.split("-").reverse().join(".");
-const mesaj = (metin, hata) => { $("mesaj").textContent = metin; $("mesaj").style.color = hata ? "#b02a37" : "#1e7e34"; };
-
-function notlariKaydet(basari){
-  if (depo.yaz("vm_notlar", JSON.stringify(notlar))) mesaj(basari);
-  else mesaj("Tarayıcı kayda izin vermiyor, not kalıcı olmayacak.", true);
-  notListesiniCiz();
+function gunHaritasi(y){
+  const h = {};
+  for (const yy of [y - 1, y, y + 1]) for (const o of yilOlay(yy)) for (let i = 0; i < o.n; i++) (h[addDays(o.tarih, i)] ||= []).push({o, ilk: i === 0});
+  return h;
 }
+const benimMi = o => profil && profil.din !== "none" && o.rel === profil.din;
+const mezhepOzelMi = o => { const g = mezhepGrubu(); return !!(g && o.rel === profil.din && o.grp.length && o.grp.includes(g)); };
 
-function tarihSecildi(){
-  $("notAlani").value = notlar[$("notTarihi").value] || "";
-  mesaj("");
-}
-
-function notListesiniCiz(){
-  $("notListesi").replaceChildren(...Object.keys(notlar).sort().map(t => {
-    const b = document.createElement("button");
-    b.className = "ikincil";
-    b.textContent = trTarih(t) + " notu";
-    b.onclick = () => { $("notTarihi").value = t; tarihSecildi(); };
-    return b;
+function ciplariCiz(){
+  const k = $("cipler"); k.replaceChildren();
+  const yap = (metin, renk, aktif, tikla) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "cip" + (aktif ? " on" : "");
+    if (renk){ b.style.setProperty("--r", renk); const i = document.createElement("i"); b.append(i); }
+    b.append(metin); b.onclick = tikla; k.append(b);
+  };
+  yap(t("tumu"), null, filtre.size === TK_DINLER.length, () => { filtre = new Set(TK_DINLER); takvimiCiz(); });
+  if (dinKodu() !== "none") yap(t("benim"), RENK[profil.din], filtre.size === 1 && filtre.has(profil.din), () => { filtre = new Set([profil.din]); takvimiCiz(); });
+  TK_DINLER.forEach(d => yap(dinAdi(d), RENK[d], filtre.has(d) && filtre.size < TK_DINLER.length, () => {
+    if (filtre.size === TK_DINLER.length) filtre = new Set([d]);
+    else if (filtre.has(d)) { filtre.delete(d); if (!filtre.size) filtre = new Set(TK_DINLER); }
+    else filtre.add(d);
+    takvimiCiz();
   }));
 }
 
+function olayDugmesi(x, gun){
+  const o = x.o, b = document.createElement("button");
+  b.type = "button"; b.className = "olay"; b.style.setProperty("--r", RENK[o.rel]);
+  const nk = document.createElement("span"); nk.className = "nk";
+  const ic = document.createElement("span"), alt = document.createElement("small");
+  ic.textContent = (mezhepOzelMi(o) ? "★ " : "") + olayAdi(o);
+  const bit = addDays(o.tarih, o.n - 1);
+  alt.textContent = `${dinAdi(o.rel)} · ${o.n > 1 ? fmtTarih(o.tarih) + " → " + fmtTarih(bit) : fmtTarih(o.tarih)}`;
+  ic.append(alt); b.append(nk, ic);
+  b.onclick = () => olayAc(o);
+  return b;
+}
+
+function takvimiCiz(){
+  if (!gorunen) return;
+  const {y, m} = gorunen, h = gunHaritasi(y), bugun = bugunIso();
+  $("ayAdi").textContent = new Intl.DateTimeFormat(LOC(), {month:"long", year:"numeric", timeZone:"UTC"}).format(Date.UTC(y, m, 1));
+  ciplariCiz();
+  const ilkGun = new Date(Date.UTC(y, m, 1)).getUTCDay(), basla = PAZAR_ILK.includes(dil) ? 0 : 1;
+  const bosluk = (ilkGun - basla + 7) % 7, ig = [];
+  for (let i = 0; i < 7; i++){
+    const d = document.createElement("div"); d.className = "hg";
+    d.textContent = new Intl.DateTimeFormat(LOC(), {weekday:"short", timeZone:"UTC"}).format(Date.UTC(2023, 0, 1 + ((basla + i) % 7)));
+    ig.push(d);
+  }
+  const gunSayisi = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), toplam = Math.ceil((bosluk + gunSayisi) / 7) * 7;
+  for (let i = 0; i < toplam; i++){
+    const tarih = isoUTC(Date.UTC(y, m, 1 - bosluk + i)), ayIci = new Date(tarih + "T00:00:00Z").getUTCMonth() === m;
+    const b = document.createElement("button"); b.type = "button";
+    b.className = "gunk" + (ayIci ? "" : " diger") + (tarih === bugun ? " bugun" : "") + (tarih === secili ? " secili" : "");
+    b.append(String(+tarih.slice(8)));
+    const liste = (h[tarih] || []).filter(x => filtre.has(x.o.rel));
+    if (liste.length){
+      const n = document.createElement("div"); n.className = "noktalar";
+      const goruldu = new Set();
+      liste.forEach(x => { if (goruldu.has(x.o.rel)) return; goruldu.add(x.o.rel); const p = document.createElement("i"); p.style.setProperty("--r", RENK[x.o.rel]); if (benimMi(x.o)) p.className = "benim"; n.append(p); });
+      b.append(n);
+      b.setAttribute("aria-label", `${fmtTarih(tarih)}: ${liste.map(x => olayAdi(x.o)).join(", ")}`);
+    }
+    b.onclick = () => { secili = tarih; if (!ayIci){ gorunen = {y: +tarih.slice(0, 4), m: +tarih.slice(5, 7) - 1}; } takvimiCiz(); };
+    ig.push(b);
+  }
+  $("izgara").replaceChildren(...ig);
+
+  // sağ liste: seçili gün + ayın tüm özel günleri
+  const sag = [], baslik = s => { const e = document.createElement("h3"); e.textContent = s; return e; };
+  const gunListe = secili ? (h[secili] || []).filter(x => filtre.has(x.o.rel)) : [];
+  sag.push(baslik(fmtTarih(secili || bugun, true)));
+  if (gunListe.length) gunListe.forEach(x => sag.push(olayDugmesi(x, secili)));
+  else { const e = document.createElement("div"); e.className = "bos"; e.textContent = t("bugunYok"); sag.push(e); }
+  const ayPrefix = `${y}-${iki(m + 1)}`;
+  const ayListe = Object.entries(h).filter(([d]) => d.startsWith(ayPrefix)).flatMap(([d, l]) => l.filter(x => x.ilk && filtre.has(x.o.rel)).map(x => [d, x])).sort((a, b) => a[0] < b[0] ? -1 : 1);
+  if (ayListe.length){
+    sag.push(baslik($("ayAdi").textContent));
+    ayListe.forEach(([d, x]) => sag.push(olayDugmesi(x, d)));
+  }
+  $("liste").replaceChildren(...sag);
+  $("yaklasik").textContent = t("yaklasik");
+}
+
+$("oncekiAy").onclick = () => { gorunen = gorunen.m ? {y: gorunen.y, m: gorunen.m - 1} : {y: gorunen.y - 1, m: 11}; takvimiCiz(); };
+$("sonrakiAy").onclick = () => { gorunen = gorunen.m < 11 ? {y: gorunen.y, m: gorunen.m + 1} : {y: gorunen.y + 1, m: 0}; takvimiCiz(); };
+$("bugunBtn").onclick = () => { const b = bugunIso(); secili = b; gorunen = {y: +b.slice(0, 4), m: +b.slice(5, 7) - 1}; takvimiCiz(); };
+$("hicriKayma").onchange = () => { altTarihYaz(); takvimiCiz(); };
+
+// ---------- ÖZEL GÜN AYRINTISI VE ÇEVİRİ ----------
+const ceviriOnbellek = {};
+async function cevir(metin, hedef){
+  if (hedef === "en") return metin;
+  const anahtar = hedef + "|" + metin;
+  if (ceviriOnbellek[anahtar]) return ceviriOnbellek[anahtar];
+  const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(metin)}&langpair=en|${hedef}`);
+  if (!r.ok) throw new Error(r.status);
+  const j = await r.json(), s = j.responseData && j.responseData.translatedText;
+  if (!s || j.responseStatus != 200 || /MYMEMORY|QUERY LENGTH/i.test(s)) throw new Error("ceviri");
+  return ceviriOnbellek[anahtar] = s;
+}
+let acikOlay = null;
+function olayAc(o){
+  acikOlay = o;
+  $("oBar").style.setProperty("--r", RENK[o.rel]);
+  $("oBaslik").textContent = olayAdi(o);
+  const et = [], r = document.createElement("span"); r.className = "rozet"; r.textContent = dinAdi(o.rel); et.push(r);
+  if (o.grp.length){
+    const mz = (MEZHEPLER[o.rel] || []).filter(x => o.grp.includes(x[1])).map(mezhepAdi);
+    if (mz.length && mz.length < (MEZHEPLER[o.rel] || []).length){ const g = document.createElement("span"); g.className = "rozet"; g.textContent = mz.join(", "); et.push(g); }
+  }
+  if (mezhepOzelMi(o)){ const g = document.createElement("span"); g.className = "rozet ozel"; g.textContent = "★ " + t("mezhepOzel"); et.push(g); }
+  $("oEtiket").replaceChildren(...et);
+  const bit = addDays(o.tarih, o.n - 1);
+  $("oTarih").textContent = o.n > 1 ? `${fmtTarih(o.tarih, true)} → ${fmtTarih(bit, true)} · ${t("sure")}: ${o.n} ${t("gun")}` : fmtTarih(o.tarih, true);
+  $("oCeviriNot").textContent = "";
+  if (dil === "tr" || dil === "en"){ $("olayAciklama").textContent = o.ac[dil]; }
+  else {
+    $("olayAciklama").textContent = o.ac.en;
+    $("oCeviriNot").textContent = t("cevriliyor");
+    const o0 = o, kod = KOD();
+    Promise.all([cevir(o.ad.en, kod), cevir(o.ac.en, kod)]).then(([ad, ac]) => {
+      if (acikOlay !== o0 || KOD() !== kod) return;
+      $("oBaslik").textContent = `${ad} (${o0.ad.en})`; $("olayAciklama").textContent = ac; $("oCeviriNot").textContent = "";
+    }).catch(() => { if (acikOlay === o0) $("oCeviriNot").textContent = t("ceviriYok"); });
+  }
+  $("olayDg").showModal();
+}
+$("oKapat").onclick = () => $("olayDg").close();
+$("olayDg").addEventListener("click", e => { if (e.target === $("olayDg")) $("olayDg").close(); });
+
+// ---------- PROFİL FORMU ----------
+function mezhepSecenekleri(){
+  const din = $("pDin").value, liste = MEZHEPLER[din] || [];
+  $("pMezhep").replaceChildren(new Option("— " + t("secin") + " —", ""), ...liste.map(m => new Option(mezhepAdi(m), m[0])));
+  $("pMezhep").disabled = !liste.length;
+}
+function profilFormuDoldur(){
+  const secDin = $("pDin").value || (profil && profil.din) || "none";
+  $("pDin").replaceChildren(...Object.keys(DIN_AD).map(d => new Option(dinAdi(d), d)));
+  $("pDin").value = secDin;
+  mezhepSecenekleri();
+  if (profil && profil.din === secDin) $("pMezhep").value = profil.mezhep || "";
+}
+$("pDin").onchange = mezhepSecenekleri;
+$("profilAc").onclick = () => { profilFormuDoldur(); if (profil){ $("pAd").value = profil.ad; $("pSoyad").value = profil.soyad; $("pYas").value = profil.yas; } $("profilDg").showModal(); };
+$("pAtla").onclick = () => $("profilDg").close();
+$("profilForm").addEventListener("submit", () => {
+  const eski = dinKodu();
+  profil = {ad: $("pAd").value.trim(), soyad: $("pSoyad").value.trim(), yas: $("pYas").value, din: $("pDin").value, mezhep: $("pMezhep").value};
+  profilUygula(eski !== dinKodu());
+});
+function profilUygula(vakitleriYenile){
+  const ad = [profil && profil.ad, profil && profil.soyad].filter(Boolean).join(" ");
+  $("selam").textContent = t("merhaba") + (ad ? ", " + ad : "");
+  const mz = profil && (MEZHEPLER[profil.din] || []).find(x => x[0] === profil.mezhep);
+  $("kimlik").textContent = profil ? [dinKodu() === "none" ? t("dinYok") : dinAdi(profil.din), mz && mezhepAdi(mz), profil.yas && `${profil.yas}`].filter(Boolean).join(" · ") : t("dinYok");
+  $("ezanSerit").hidden = dinKodu() !== "islam";
+  $("ses").textContent = t("ses") + (sesAcik ? " ✓" : "");
+  $("profilNot").textContent = t("profilNot");
+  if (profil && dinKodu() !== "none") filtre = new Set(TK_DINLER);
+  if (vakitleriYenile && konum){ sonCizim = ""; vakit = null; $("geriSayim").textContent = t("yukleniyor"); $("vakitler").replaceChildren(); yukle(); altTarihYaz(); }
+  takvimiCiz();
+}
+
+// ---------- DİL DEĞİŞTİRME ----------
+function dilUygula(){
+  document.documentElement.lang = KOD();
+  document.documentElement.dir = SAG_SOL.includes(dil) ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  $("notAlani").placeholder = t("notlar");
+  ilceleriDoldur($("il").value || seciliIl); $("ilce").value = seciliIlce;
+  sonCizim = ""; yenidenCiz();
+}
+function yenidenCiz(){
+  if (vakit) geriSayimiGuncelle(simdi());
+  altTarihYaz(); havaCiz(); notListesiniCiz(); profilFormuDoldur(); profilUygula(false); saatiGuncelle();
+}
+Object.entries(DILLER).forEach(([k, ad]) => $("dilSec").add(new Option(ad, k)));
+$("dilSec").onchange = e => { dil = e.target.value; dilUygula(); };
+
+// ---------- NOTLAR ----------
+let notlar = {};
+try { notlar = JSON.parse(depo.oku("vm_notlar")) || {}; } catch {}
+const trTarih = tr => tr.split("-").reverse().join(".");
+const mesaj = (metin, hata) => { $("mesaj").textContent = metin; $("mesaj").style.color = hata ? "#ffb3bb" : "#9be7a5"; };
+function notlariKaydet(basari){
+  if (depo.yaz("vm_notlar", JSON.stringify(notlar))) mesaj(basari); else mesaj("⚠", true);
+  notListesiniCiz();
+}
+function tarihSecildi(){ $("notAlani").value = notlar[$("notTarihi").value] || ""; mesaj(""); }
+function notListesiniCiz(){
+  $("notListesi").replaceChildren(...Object.keys(notlar).sort().map(d => {
+    const b = document.createElement("button"); b.className = "ikincil"; b.textContent = trTarih(d);
+    b.onclick = () => { $("notTarihi").value = d; tarihSecildi(); };
+    return b;
+  }));
+}
 $("notTarihi").onchange = tarihSecildi;
-
 $("kaydet").onclick = () => {
-  const t = $("notTarihi").value, not = $("notAlani").value.trim();
-  if (!t) return mesaj("Önce bir tarih seçin.", true);
-  if (t in notlar) return mesaj("Bu tarihte zaten not var! Güncellemek için 'Değiştir' butonuna basın.", true);
-  if (!not) return mesaj("Boş not kaydedilemez!", true);
-  notlar[t] = not;
-  notlariKaydet("Notunuz başarıyla kaydedildi!");
+  const d = $("notTarihi").value, not = $("notAlani").value.trim();
+  if (!d || !not || d in notlar) return mesaj("⚠", true);
+  notlar[d] = not; notlariKaydet("✓ " + t("kaydet"));
 };
-
 $("degistir").onclick = () => {
-  const t = $("notTarihi").value, not = $("notAlani").value.trim();
-  if (!(t in notlar)) return mesaj("Bu tarihte değiştirilecek not yok! Önce 'Kaydet' yapmalısınız.", true);
-  if (!not) return mesaj("Boş not kaydedilemez! Silmek için 'Sil' butonunu kullanın.", true);
-  notlar[t] = not;
-  notlariKaydet("Notunuz başarıyla değiştirildi!");
+  const d = $("notTarihi").value, not = $("notAlani").value.trim();
+  if (!(d in notlar) || !not) return mesaj("⚠", true);
+  notlar[d] = not; notlariKaydet("✓ " + t("degistir"));
 };
-
 $("sil").onclick = () => {
-  const t = $("notTarihi").value;
-  if (!(t in notlar)) return mesaj("Bu tarihte silinecek bir not yok.", true);
-  if (!confirm(trTarih(t) + " tarihli not silinsin mi?")) return;
-  delete notlar[t];
-  $("notAlani").value = "";
-  notlariKaydet("Not silindi!");
+  const d = $("notTarihi").value;
+  if (!(d in notlar)) return mesaj("⚠", true);
+  if (!confirm(trTarih(d) + " — " + t("sil") + "?")) return;
+  delete notlar[d]; $("notAlani").value = ""; notlariKaydet("✓ " + t("sil"));
 };
-
 $("yedekAl").onclick = () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(notlar, null, 4)], {type:"application/json"}));
-  a.download = "notlar.json";
-  a.click();
+  a.download = "notlar.json"; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
-
 $("yedekYukle").onclick = () => $("dosya").click();
 $("dosya").onchange = async e => {
-  const f = e.target.files[0];
-  if (!f) return;
+  const f = e.target.files[0]; if (!f) return;
   try {
-    const gelen = JSON.parse(await f.text());
-    let sayi = 0, atlanan = 0;
-    for (const [t, not] of Object.entries(gelen)){
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(t) || typeof not !== "string" || t in notlar){ atlanan++; continue; }
-      notlar[t] = not; sayi++;
+    const gelen = JSON.parse(await f.text()); let sayi = 0;
+    for (const [d, not] of Object.entries(gelen)){
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || typeof not !== "string" || d in notlar) continue;
+      notlar[d] = not; sayi++;
     }
-    notlariKaydet(`${sayi} not yüklendi, ${atlanan} kayıt atlandı.`);
-    $("notAlani").value = notlar[$("notTarihi").value] || "";
-  } catch { mesaj("Dosya okunamadı.", true); }
+    notlariKaydet(`✓ ${sayi}`); $("notAlani").value = notlar[$("notTarihi").value] || "";
+  } catch { mesaj("⚠", true); }
   e.target.value = "";
 };
 
 // ---------- BAŞLANGIÇ ----------
-$("notTarihi").value = simdi().gun;
+{
+  const b = simdi().gun;
+  gorunen = {y: +b.slice(0, 4), m: +b.slice(5, 7) - 1}; secili = b;
+  $("notTarihi").value = b;
+}
+$("dilSec").value = dil;
+dilUygula();
 tarihSecildi();
-notListesiniCiz();
 yerSec(depo.oku("vm_sehir") || "İstanbul", depo.oku("vm_ilce") || "");
-saatiGuncelle();
 setInterval(saatiGuncelle, 1000);
 setInterval(() => havaYukle(istekNo), 15 * 60 * 1000);
+$("profilDg").showModal();
 </script>
 </body>
 </html>
